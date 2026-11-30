@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T22:28:06.579Z",
+  "generated_at": "2026-11-30T06:13:05.094Z",
   "mode": "north-america-general-team-rules",
   "audience": "all_teams",
   "excluded_content": "marketplace_specific_operations",
@@ -13,7 +13,7 @@
   },
   "latest": {
     "id": "2026-11-29",
-    "generated_at": "2026-11-29T22:28:06.579Z",
+    "generated_at": "2026-11-30T06:13:05.094Z",
     "mode": "north-america-general-team-rules",
     "delivery_status": "scf_ready",
     "coverage": {
@@ -94,7 +94,7 @@
         "detected_at": "2026-11-29T22:28:06.579Z"
       },
       {
-        "id": "840feccc1b0d896bdd57",
+        "id": "0255cd211570a1294af5",
         "source": "nws",
         "source_name": "美国国家气象局",
         "source_tier": "official",
@@ -103,14 +103,14 @@
         "category_zh": "物流天气",
         "status": "active_alert",
         "status_zh": "当前生效",
-        "published_at": "2026-11-29T12:44:00-08:00",
-        "published_date_et": "2026-11-29",
+        "published_at": "2026-11-29T21:35:00-08:00",
+        "published_date_et": "2026-11-30",
         "publication_precision": "datetime",
-        "title": "High Wind Warning issued November 29 at 12:44PM PST until November 30 at 7:00AM PST by NWS Medford OR",
-        "fact_zh": "美国国家气象局对加利福尼亚州发布大风警报，影响区域包括 Central Siskiyou County。",
+        "title": "Flood Watch issued November 29 at 9:35PM PST until December 1 at 10:00PM PST by NWS San Diego CA",
+        "fact_zh": "美国国家气象局对加利福尼亚州发布Flood Watch，具体影响县区见官方原文。",
         "impact_zh": "若货件途经相关港口、铁路或卡车线路，建议核对承运人时效、仓库预约及末端配送延误；这是天气风险预警，不代表港口已经停工。",
         "impact_is_inference": true,
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d684dd2a15bd08a6912ca5d4c126e54146e51540.001.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ea68e6ff5595e78eeb53b5d02330e2adfbf44ce2.001.1",
         "priority": "high",
         "emergency_push": false,
         "emergency_title_zh": "",
@@ -128,7 +128,7 @@
         "country_zh": "美国"
       },
       {
-        "id": "616196a90621a63712df",
+        "id": "6ce4d7f86a2397476adf",
         "source": "nws",
         "source_name": "美国国家气象局",
         "source_tier": "official",
@@ -137,21 +137,21 @@
         "category_zh": "物流天气",
         "status": "active_alert",
         "status_zh": "当前生效",
-        "published_at": "2026-11-29T12:01:00-08:00",
+        "published_at": "2026-11-29T14:49:00-08:00",
         "published_date_et": "2026-11-29",
         "publication_precision": "datetime",
-        "title": "Flood Watch issued November 29 at 12:01PM PST until December 1 at 10:00PM PST by NWS San Diego CA",
-        "fact_zh": "美国国家气象局对加利福尼亚州发布Flood Watch，具体影响县区见官方原文。",
+        "title": "Coastal Flood Warning issued November 29 at 2:49PM PST until November 30 at 1:00PM PST by NWS Seattle WA",
+        "fact_zh": "美国国家气象局对华盛顿州发布沿海洪水警报，具体影响县区见官方原文。",
         "impact_zh": "若货件途经相关港口、铁路或卡车线路，建议核对承运人时效、仓库预约及末端配送延误；这是天气风险预警，不代表港口已经停工。",
         "impact_is_inference": true,
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.16287d61269f975f17b676c7abeb6a2eb725b4cc.001.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de8c8a9d14796545d64f60a18d85f6b82ef57ee9.001.1",
         "priority": "high",
         "emergency_push": false,
         "emergency_title_zh": "",
         "action_zh": "",
         "tags": [
           "当前预警",
-          "CA"
+          "WA"
         ],
         "monitoring_reason": "new_publication",
         "monitoring_reason_zh": "美国 · 本期新发布",
@@ -262,7 +262,7 @@
   "editions": [
     {
       "id": "2026-11-29",
-      "generated_at": "2026-11-29T22:28:06.579Z",
+      "generated_at": "2026-11-30T06:13:05.094Z",
       "mode": "north-america-general-team-rules",
       "delivery_status": "scf_ready",
       "coverage": {
@@ -343,7 +343,7 @@
           "detected_at": "2026-11-29T22:28:06.579Z"
         },
         {
-          "id": "840feccc1b0d896bdd57",
+          "id": "0255cd211570a1294af5",
           "source": "nws",
           "source_name": "美国国家气象局",
           "source_tier": "official",
@@ -352,14 +352,14 @@
           "category_zh": "物流天气",
           "status": "active_alert",
           "status_zh": "当前生效",
-          "published_at": "2026-11-29T12:44:00-08:00",
-          "published_date_et": "2026-11-29",
+          "published_at": "2026-11-29T21:35:00-08:00",
+          "published_date_et": "2026-11-30",
           "publication_precision": "datetime",
-          "title": "High Wind Warning issued November 29 at 12:44PM PST until November 30 at 7:00AM PST by NWS Medford OR",
-          "fact_zh": "美国国家气象局对加利福尼亚州发布大风警报，影响区域包括 Central Siskiyou County。",
+          "title": "Flood Watch issued November 29 at 9:35PM PST until December 1 at 10:00PM PST by NWS San Diego CA",
+          "fact_zh": "美国国家气象局对加利福尼亚州发布Flood Watch，具体影响县区见官方原文。",
           "impact_zh": "若货件途经相关港口、铁路或卡车线路，建议核对承运人时效、仓库预约及末端配送延误；这是天气风险预警，不代表港口已经停工。",
           "impact_is_inference": true,
-          "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d684dd2a15bd08a6912ca5d4c126e54146e51540.001.1",
+          "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ea68e6ff5595e78eeb53b5d02330e2adfbf44ce2.001.1",
           "priority": "high",
           "emergency_push": false,
           "emergency_title_zh": "",
@@ -377,7 +377,7 @@
           "country_zh": "美国"
         },
         {
-          "id": "616196a90621a63712df",
+          "id": "6ce4d7f86a2397476adf",
           "source": "nws",
           "source_name": "美国国家气象局",
           "source_tier": "official",
@@ -386,21 +386,21 @@
           "category_zh": "物流天气",
           "status": "active_alert",
           "status_zh": "当前生效",
-          "published_at": "2026-11-29T12:01:00-08:00",
+          "published_at": "2026-11-29T14:49:00-08:00",
           "published_date_et": "2026-11-29",
           "publication_precision": "datetime",
-          "title": "Flood Watch issued November 29 at 12:01PM PST until December 1 at 10:00PM PST by NWS San Diego CA",
-          "fact_zh": "美国国家气象局对加利福尼亚州发布Flood Watch，具体影响县区见官方原文。",
+          "title": "Coastal Flood Warning issued November 29 at 2:49PM PST until November 30 at 1:00PM PST by NWS Seattle WA",
+          "fact_zh": "美国国家气象局对华盛顿州发布沿海洪水警报，具体影响县区见官方原文。",
           "impact_zh": "若货件途经相关港口、铁路或卡车线路，建议核对承运人时效、仓库预约及末端配送延误；这是天气风险预警，不代表港口已经停工。",
           "impact_is_inference": true,
-          "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.16287d61269f975f17b676c7abeb6a2eb725b4cc.001.1",
+          "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de8c8a9d14796545d64f60a18d85f6b82ef57ee9.001.1",
           "priority": "high",
           "emergency_push": false,
           "emergency_title_zh": "",
           "action_zh": "",
           "tags": [
             "当前预警",
-            "CA"
+            "WA"
           ],
           "monitoring_reason": "new_publication",
           "monitoring_reason_zh": "美国 · 本期新发布",
