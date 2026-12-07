@@ -6,29 +6,15 @@
     <title>跨市场运营情报看板</title>
     <meta name="description" content="美国、加拿大和澳大利亚的天气、汇率与跨市场运营趋势总览。">
     <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/operations-home.css">
   </head>
   <body data-page="overview">
     <header class="app-header">
       <div class="header-inner">
         <div>
-          <p class="eyebrow">Cross-Market Operations</p>
+          <p class="eyebrow">美加澳 · 运营情报</p>
           <h1>跨市场运营情报看板</h1>
-          <p class="subtitle">汇集美、加、澳天气趋势与人民币汇率变化，服务选品、投放、库存和回款判断</p>
         </div>
-        <dl class="header-stats" aria-label="数据概览">
-          <div>
-            <dt>快照日期</dt>
-            <dd id="statDates">--</dd>
-          </div>
-          <div>
-            <dt>监测点</dt>
-            <dd id="statCities">--</dd>
-          </div>
-          <div>
-            <dt>最后更新</dt>
-            <dd id="statGenerated" class="update-time-list">--</dd>
-          </div>
-        </dl>
         <nav class="header-nav" id="headerNav" aria-label="顶部导航">
           <a class="active" href="./" aria-current="page">总览</a>
           <a href="us/">美国</a>
@@ -41,36 +27,69 @@
     </header>
 
     <main class="shell">
+      <section class="home-data-status" aria-label="数据状态">
+        <div class="home-data-cell">
+          <div class="home-data-label"><span>天气</span><span class="home-status" id="homeWeatherStatus">读取中</span></div>
+          <p id="homeWeatherDate">等待天气快照</p>
+        </div>
+        <div class="home-data-cell">
+          <div class="home-data-label"><span>汇率</span><span class="home-status" id="homeFxStatus">读取中</span></div>
+          <p id="homeFxDate">等待参考汇率</p>
+        </div>
+        <details class="home-data-cell">
+          <summary aria-label="新闻数据状态与来源">
+            <span class="home-data-label"><span>新闻</span><span class="home-status" id="homeNewsStatus">读取中</span></span>
+            <span class="home-data-date" id="homeNewsDate">等待读取简报</span>
+          </summary>
+          <p class="home-data-note" id="homeNewsNote">等待来源状态</p>
+          <a href="news/#newsSourceTitle">查看简报及来源</a>
+        </details>
+      </section>
+
+      <section class="home-focus" aria-labelledby="homeFocusTitle">
+        <div class="section-head home-section-head">
+          <div>
+            <p class="home-today" id="homeToday">北京时间</p>
+            <h2 id="homeFocusTitle">需要关注</h2>
+          </div>
+        </div>
+        <div class="home-focus-list" id="homeFocusList" aria-live="polite">
+          <p class="home-empty">正在汇总天气、汇率和新闻。</p>
+        </div>
+      </section>
+
+      <section class="home-trends" aria-labelledby="homeTrendsTitle">
+        <div class="section-head home-section-head">
+          <h2 id="homeTrendsTitle">三国近期趋势</h2>
+          <span class="overview-date" id="homeTrendNote">近 7 日 · 当前状态 · 未来 7 日</span>
+        </div>
+        <div class="overview-trend-summaries" id="overviewTrendSummaries" aria-label="三国近期天气趋势">
+          <p class="home-empty">暂无天气趋势。</p>
+        </div>
+      </section>
+
       <section class="overview-section" id="overviewSection" aria-labelledby="overviewTitle">
         <div class="section-head overview-head">
           <div>
             <p class="eyebrow">Market Overview</p>
-            <h2 id="overviewTitle">运营总览</h2>
+            <h2 id="overviewTitle">区域天气信号</h2>
           </div>
           <span class="overview-date" id="overviewDate">--</span>
         </div>
         <div class="overview-signals" id="overviewSignals" aria-label="跨市场天气信号"></div>
-        <div class="section-head overview-subhead trend-summary-head">
-          <div>
-            <p class="eyebrow">Country Trend Brief</p>
-            <h2>三国近期趋势</h2>
-          </div>
-          <span class="overview-date">近 7 日 · 当前状态 · 未来 7 日</span>
-        </div>
-        <div class="overview-trend-summaries" id="overviewTrendSummaries" aria-label="三国近期天气趋势"></div>
-        <div class="section-head overview-subhead weather-map-heading">
+        <div class="section-head overview-subhead weather-map-heading" id="homeMapHeading">
           <div>
             <p class="eyebrow">Regional Weather Map</p>
             <h2 id="weatherMapTitle">美加澳天气分布</h2>
           </div>
           <div class="weather-map-mode-control" role="group" aria-label="地图展示指标">
-            <button type="button" data-weather-map-mode="temperature" aria-pressed="true">当前温度</button>
-            <button type="button" data-weather-map-mode="trend" aria-pressed="false">7 日趋势</button>
-            <button type="button" data-weather-map-mode="rain" aria-pressed="false">降雨风险</button>
+            <button type="button" data-weather-map-mode="temperature" aria-pressed="true" disabled>当前温度</button>
+            <button type="button" data-weather-map-mode="trend" aria-pressed="false" disabled>7 日趋势</button>
+            <button type="button" data-weather-map-mode="rain" aria-pressed="false" disabled>降雨风险</button>
           </div>
         </div>
         <div class="weather-map-legend" id="weatherMapLegend" aria-live="polite"></div>
-        <div class="weather-map-grid" id="weatherMapGrid" data-weather-map-status="loading" aria-labelledby="weatherMapTitle">
+        <div class="weather-map-grid" id="weatherMapGrid" data-weather-map-status="idle" aria-labelledby="weatherMapTitle">
           <article class="weather-map-panel" aria-labelledby="weatherMapUSTitle">
             <div class="weather-map-panel-head">
               <div><span class="weather-map-country-code">US</span><h3 id="weatherMapUSTitle">美国</h3></div>
@@ -119,8 +138,6 @@
     <script src="assets/fx-data.js"></script>
     <script src="assets/app.js"></script>
     <script src="assets/fx-summary.js"></script>
-    <script src="assets/vendor/echarts.min.js"></script>
-    <script src="assets/weather-maps.js"></script>
-    <script src="assets/weather-map.js"></script>
+    <script src="assets/operations-home.js"></script>
   </body>
 </html>

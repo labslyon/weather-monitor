@@ -1,7 +1,9 @@
 (function () {
   var DATA = window.WEATHER_DATA;
   if (!DATA) {
-    document.body.innerHTML = '<main class="shell">Weather data failed to load.</main>';
+    if (document.body.getAttribute('data-page') !== 'overview') {
+      document.body.innerHTML = '<main class="shell">Weather data failed to load.</main>';
+    }
     return;
   }
 
@@ -1145,11 +1147,11 @@
 
   function render() {
     var snapshot = getSnapshot(state.date);
-    renderHeader();
     if (pageType === 'overview') {
       renderOverview(DATA.today_data || snapshot);
       return;
     }
+    renderHeader();
     renderCountryTrendSummary();
     renderDatePicker();
     renderSummary(snapshot);

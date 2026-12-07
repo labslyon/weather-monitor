@@ -1,0 +1,251 @@
+body[data-page="overview"] .header-inner {
+  grid-template-columns: 1fr;
+  row-gap: 12px;
+  padding-top: 22px;
+  padding-bottom: 15px;
+}
+
+body[data-page="overview"] .app-header h1 {
+  font-size: clamp(26px, 4.4vw, 40px);
+}
+
+body[data-page="overview"] .shell {
+  padding-top: 18px;
+}
+
+.home-data-status {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow-soft);
+}
+
+.home-data-cell {
+  min-width: 0;
+  padding: 10px 13px;
+}
+
+.home-data-cell + .home-data-cell {
+  border-left: 1px solid var(--line);
+}
+
+.home-data-cell > summary,
+.home-focus-card > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.home-data-cell > summary::-webkit-details-marker,
+.home-focus-card > summary::-webkit-details-marker {
+  display: none;
+}
+
+.home-data-label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 8px;
+  font-weight: 750;
+  color: var(--heading);
+}
+
+.home-status,
+.home-card-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--panel-soft);
+  color: var(--muted-strong);
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.45;
+}
+
+.home-status[data-tone="ok"] {
+  color: #086151;
+  background: var(--green-soft);
+}
+
+.home-status[data-tone="warn"],
+.home-focus-card[data-tone="news"] .home-card-badge {
+  color: #875016;
+  background: var(--amber-soft);
+}
+
+.home-data-cell p,
+.home-data-date {
+  display: block;
+  margin: 3px 0 0;
+  color: var(--muted-strong);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.home-data-cell .home-data-note {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.home-data-cell a,
+.home-card-detail a {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.home-focus,
+.home-trends {
+  margin: 21px 0 0;
+}
+
+.home-section-head {
+  align-items: end;
+  margin-bottom: 8px;
+}
+
+.home-today {
+  margin: 0 0 2px;
+  color: var(--muted-strong);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.home-focus-list {
+  display: grid;
+  gap: 8px;
+}
+
+.home-focus-card {
+  --home-card-rule: #66849b;
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--home-card-rule);
+  border-radius: 8px;
+  box-shadow: var(--shadow-soft);
+}
+
+.home-focus-card[data-tone="news"] { --home-card-rule: #bc7a31; }
+.home-focus-card[data-tone="weather"] { --home-card-rule: #4287b3; }
+.home-focus-card[data-tone="weather"] .home-card-badge { background: var(--accent-soft); color: #255884; }
+
+.home-focus-card > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px 16px;
+  padding: 10px 13px;
+  border-radius: 6px;
+}
+
+.home-focus-card > summary:hover { background: var(--panel-soft); }
+
+.home-focus-card > summary:focus-visible,
+.home-data-cell > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.home-card-copy,
+.home-card-side { display: grid; gap: 2px; min-width: 0; }
+.home-card-side { justify-items: end; gap: 5px; }
+.home-card-topic { color: var(--muted-strong); font-size: 12px; font-weight: 700; }
+.home-card-title { color: var(--heading); font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
+.home-card-action { color: var(--muted-strong); font-size: 13px; line-height: 1.5; }
+.home-card-open { color: var(--accent); font-size: 12px; white-space: nowrap; }
+
+.home-card-open::after,
+.home-data-cell > summary .home-status::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 5px;
+  vertical-align: 2px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+
+.home-focus-card[open] .home-card-open::after,
+.home-data-cell[open] > summary .home-status::after {
+  transform: rotate(225deg);
+  vertical-align: 0;
+}
+
+.home-card-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 8px 13px 10px;
+  color: var(--muted-strong);
+  border-top: 1px solid var(--line-soft);
+  font-size: 13px;
+}
+
+.home-card-detail p { margin: 0; }
+.home-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--panel);
+  color: var(--muted-strong);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.home-trends .overview-trend-summaries {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.home-trends .trend-summary-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+  min-height: 0;
+  min-width: 0;
+  gap: 6px;
+  padding: 11px 13px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  box-shadow: var(--shadow-soft);
+}
+
+.home-trends .trend-summary-row::before { display: none; }
+.home-trends .trend-summary-country { display: flex; align-items: center; gap: 6px; }
+.home-trends .trend-summary-country span { margin: 0; }
+.home-trends .trend-summary-row p { color: var(--muted-strong); font-size: 13px; font-weight: 500; line-height: 1.55; }
+.home-trends .trend-summary-row a { justify-self: start; }
+body[data-page="overview"] .weather-map-mode-control button:disabled { opacity: .55; cursor: default; }
+
+@media (max-width: 670px) {
+  .home-data-status,
+  .home-trends .overview-trend-summaries {
+    grid-template-columns: 1fr;
+  }
+
+  .home-data-cell + .home-data-cell { border-left: 0; border-top: 1px solid var(--line); }
+  .home-section-head { align-items: flex-start; }
+}
+
+@media (max-width: 430px) {
+  .home-focus-card > summary { grid-template-columns: 1fr; }
+  .home-card-side { display: flex; justify-content: space-between; align-items: center; }
+}
