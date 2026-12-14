@@ -34,6 +34,15 @@
     return coverage.start === coverage.end ? coverage.end : coverage.start + ' 至 ' + coverage.end;
   }
 
+  function unavailableSources(edition) {
+    return (edition.source_runs || []).filter(function (run) { return run.status !== 'ok' || run.warning; });
+  }
+
+  function coverageGap(edition) {
+    var gaps = unavailableSources(edition);
+    return gaps.length ? '来源待核对：' + gaps.map(function (run) { return run.name || run.id; }).join('、') + '。' : '';
+  }
+
   function updateHeader(latest) {
     byId('newsStatCoverage').textContent = coverageText(latest.coverage);
     byId('newsStatItems').textContent = (latest.items || []).length + ' 条';
@@ -43,7 +52,7 @@
   }
 
   function itemMarkup(item, index) {
-    var priority = item.priority === 'high' ? '高优先级' : '关注';
+    var priority = item.priority === 'critical' ? '紧急' : item.priority === 'high' ? '高优先级' : '关注';
     var sourceTier = item.source_tier_zh || '官方来源';
     var sourceLinkLabel = item.source_tier === 'industry_advisory' ? '查看行业预警来源' : '查看官方来源';
     return '<article class="news-item news-priority-' + escapeHtml(item.priority) + '">' +
@@ -73,12 +82,14 @@
       return item.monitoring_reason === 'new_publication' || item.monitoring_reason === 'updated';
     }).length;
     var watchCount = items.length - freshCount;
+    var gap = coverageGap(latest);
     byId('newsCoverageBand').innerHTML =
       '<div><span>新增新闻窗口</span><strong>' + escapeHtml(coverageText(latest.coverage)) + '</strong><small>美国东部时间</small></div>' +
-      '<p>本期精选 <strong>' + items.length + '</strong> 条：新增／更新 ' + freshCount + ' 条，持续事项 ' + watchCount + ' 条。当前不会自动发送企业微信。</p>';
+      '<p>本期精选 <strong>' + items.length + '</strong> 条：新增／更新 ' + freshCount + ' 条，持续事项 ' + watchCount + ' 条。' +
+      (gap ? '<br><strong class="news-source-warning">' + escapeHtml(gap) + '</strong>' : '') + '</p>';
     list.innerHTML = items.length
       ? items.map(itemMarkup).join('')
-      : '<div class="news-empty"><strong>本期没有达到推送阈值的重要内容</strong><span>系统不会为了凑满条数而加入低相关信息。</span></div>';
+      : '<div class="news-empty"><strong>' + (gap ? '已核对的来源暂无达到推送阈值的重要内容' : '本期暂无达到推送阈值的重要内容') + '</strong></div>';
   }
 
   function renderUpcoming(latest) {
@@ -111,9 +122,11 @@
     var history = (data.editions || []).slice(1);
     byId('newsHistory').innerHTML = history.length
       ? history.map(function (edition) {
+          var gap = coverageGap(edition);
           return '<details class="news-history-edition">' +
-            '<summary><span>' + escapeHtml(edition.id) + '</span><strong>' + (edition.items || []).length + ' 条</strong><small>' + escapeHtml(coverageText(edition.coverage)) + ' ET</small></summary>' +
-            '<div class="news-history-items">' + ((edition.items || []).length
+            '<summary><span>' + escapeHtml(edition.id) + '</span><strong>' + (edition.items || []).length + ' 条</strong><small>' + escapeHtml(coverageText(edition.coverage)) + ' ET' +
+            (edition.archive_only ? ' · 历史补录' : '') + '</small></summary>' +
+            '<div class="news-history-items">' + (gap ? '<span class="news-source-warning">' + escapeHtml(gap) + '</span>' : '') + ((edition.items || []).length
               ? edition.items.map(function (item) { return '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener">' + escapeHtml(item.fact_zh) + '</a>'; }).join('')
               : '<span>该期没有达到推送阈值的内容。</span>') + '</div>' +
           '</details>';
@@ -125,12 +138,13 @@
     var runs = latest.source_runs || [];
     byId('newsSources').innerHTML = '<table class="news-source-table"><thead><tr><th>来源</th><th>状态</th><th>读取</th><th>相关</th><th>耗时</th></tr></thead><tbody>' +
       runs.map(function (run) {
+        var status = run.status === 'ok' && !run.warning ? '正常' : run.status === 'skipped' ? '未补录' : '待核对';
         return '<tr>' +
           '<td><a href="' + escapeHtml(run.url) + '" target="_blank" rel="noopener">' + escapeHtml(run.name || run.id.replace(/_/g, ' ')) + '</a>' + (run.error ? '<small>' + escapeHtml(run.error) + '</small>' : '') + (run.warning ? '<small class="news-source-warning">' + escapeHtml(run.warning) + '</small>' : '') + '</td>' +
-          '<td><span class="news-source-status is-' + escapeHtml(run.status) + '">' + (run.status === 'ok' ? '正常' : '失败') + '</span></td>' +
-          '<td>' + escapeHtml(run.fetched_count) + '</td>' +
-          '<td>' + escapeHtml(run.relevant_count) + '</td>' +
-          '<td>' + escapeHtml((run.elapsed_ms / 1000).toFixed(1)) + 's</td>' +
+          '<td><span class="news-source-status is-' + (status === '正常' ? 'ok' : 'error') + '">' + status + '</span></td>' +
+          '<td>' + escapeHtml(run.fetched_count == null ? '—' : run.fetched_count) + '</td>' +
+          '<td>' + escapeHtml(run.relevant_count == null ? '—' : run.relevant_count) + '</td>' +
+          '<td>' + (Number.isFinite(run.elapsed_ms) ? escapeHtml((run.elapsed_ms / 1000).toFixed(1)) + 's' : '—') + '</td>' +
         '</tr>';
       }).join('') + '</tbody></table>';
   }

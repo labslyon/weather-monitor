@@ -1,12 +1,20 @@
 name: Update cross-border news
 
 on:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/news.yml"
+      - "scripts/news-editions.mjs"
+      - "scripts/update-news-data.mjs"
+      - "scripts/update-north-america-news-data.mjs"
   schedule:
     - cron: "0 */2 * * 1-5"
       timezone: "Asia/Shanghai"
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
 
 concurrency:
@@ -36,13 +44,23 @@ jobs:
         run: npm run news:north-america:update
 
       - name: Commit news data
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/news-data.json assets/news-data.js assets/north-america-news-data.json
           if git diff --cached --quiet; then
             echo "No news data changes to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "Update cross-border news"
+            git pull --rebase origin main
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Publish updated news to GitHub Pages
+        if: steps.commit.outputs.changed == 'true' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main -f publish_only=true

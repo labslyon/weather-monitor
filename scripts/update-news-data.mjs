@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
+import { assignEmergencyTime, coverageStatus, isHealthySource, mergeEditions, sourceHealthKey } from './news-editions.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_JSON = path.join(ROOT, 'assets', 'news-data.json');
@@ -208,10 +209,15 @@ async function fetchWithRetry(url, options = {}) {
         },
         signal: controller.signal
       });
-      if (!response.ok) throw new Error(`HTTP ${response.status} ${response.statusText}`);
+      if (!response.ok) {
+        const error = new Error(`HTTP ${response.status} ${response.statusText}`);
+        error.httpStatus = response.status;
+        throw error;
+      }
       return response;
     } catch (error) {
       lastError = error;
+      if (error.httpStatus >= 400 && error.httpStatus < 500 && error.httpStatus !== 429) break;
     } finally {
       clearTimeout(timeout);
     }
@@ -462,6 +468,8 @@ async function collectCpsc(window) {
   const payload = await fetchJson(url);
   const rows = Array.isArray(payload) ? payload : [];
   const items = rows.flatMap((recall) => {
+    const publishedDate = String(recall.RecallDate || '').slice(0, 10);
+    if (!publishedDate || !compareDate(publishedDate, window.start, window.end)) return [];
     const products = joinedNames(recall.Products);
     const hazards = joinedNames(recall.Hazards);
     const text = `${recall.Title || ''} ${recall.Description || ''} ${products} ${hazards}`;
@@ -472,7 +480,7 @@ async function collectCpsc(window) {
       category: 'compliance',
       status: 'recall',
       status_zh: '已发布召回',
-      published_date: String(recall.RecallDate || window.end).slice(0, 10),
+      published_date: publishedDate,
       title: recall.Title,
       fact_zh: `CPSC 发布与运动或户外产品相关的召回：${recall.Title}`,
       impact_zh: `若经营同类产品，建议核对品牌、型号、ASIN 和在库批次，并检查供应商测试资料及停售/召回要求。${hazards ? `主要风险：${hazards}。` : ''}`,
@@ -734,36 +742,19 @@ async function safeCollect(id, collector) {
   }
 }
 
-function assertSourceContinuity(runs, existing, editionId) {
-  const degraded = new Map();
-  for (const source of ['ongoing_watchlist', 'nws', 'port_la']) {
-    const run = runs.find((item) => item.id === source);
-    if (!run || run.status !== 'ok' || run.warning) {
-      degraded.set(source, run?.warning || run?.error || 'unavailable');
+function flagUnexpectedEmptySources(runs, previousEdition) {
+  const previousRuns = new Map((previousEdition?.source_runs || []).map(run => [run.id, run]));
+  for (const run of runs) {
+    // Active alerts and tracked matters can legitimately expire between checks.
+    if (['nws', 'ongoing_watchlist'].includes(run.id)) continue;
+    if (isHealthySource(run) && run.fetched_count === 0 && previousRuns.get(run.id)?.fetched_count > 0) {
+      run.warning = '同一覆盖期的来源突然返回空数据，待核对。';
     }
   }
-  if (existing.latest?.id !== editionId) {
-    if (degraded.size) {
-      throw new Error(`Required source check failed; keeping the previous edition: ${[...degraded].map(([source, detail]) => `${source}: ${detail}`).join('; ')}`);
-    }
-    return;
-  }
-  const previousRuns = new Map((existing.latest.source_runs || []).map((run) => [run.id, run]));
-  const previousSources = new Set((existing.latest.items || []).map((item) => item.source));
-  for (const source of previousSources) {
-    const run = runs.find((item) => item.id === source);
-    const previousFetched = previousRuns.get(source)?.fetched_count || 0;
-    // Relevant counts can fall when an alert expires or a corrected filter drops a false positive.
-    // For archival sources, a previously populated feed suddenly returning zero still needs review.
-    const emptyArchive = !['nws', 'ongoing_watchlist'].includes(source)
-      && previousFetched > 0 && run?.fetched_count === 0;
-    if (!run || run.status !== 'ok' || run.warning || emptyArchive) {
-      degraded.set(source, run?.warning || run?.error || (emptyArchive ? `fetched 0/${previousFetched}` : 'unavailable'));
-    }
-  }
-  if (degraded.size) {
-    throw new Error(`Source continuity check failed; keeping the previous edition: ${[...degraded].map(([source, detail]) => `${source}: ${detail}`).join('; ')}`);
-  }
+}
+
+function skipHistoricalSource(id, warning) {
+  return { id, name: SOURCE_META[id].organization, status: 'skipped', url: SOURCE_META[id].homepage, warning, items: [] };
 }
 
 function uniqueItems(items) {
@@ -903,7 +894,8 @@ function editionContentKey(edition) {
     id: edition.id,
     coverage: edition.coverage,
     items: edition.items,
-    upcoming: edition.upcoming
+    upcoming: edition.upcoming,
+    source_health: sourceHealthKey(edition.source_runs)
   });
 }
 
@@ -941,37 +933,52 @@ async function main() {
   const now = nowValue ? new Date(nowValue) : new Date();
   if (Number.isNaN(now.getTime())) throw new Error(`Invalid --now value: ${nowValue}`);
   const window = coverageWindow(now);
+  const archiveOnly = hasFlag('archive-only');
   const [existing, catalog] = await Promise.all([readExisting(), readWatchlist()]);
+  if (archiveOnly && (!option('coverage-start') || !existing.latest || window.end >= existing.latest.id)) {
+    throw new Error('Historical backfill requires a dated window before the current edition.');
+  }
+  if (!archiveOnly && existing.latest && window.end < existing.latest.id) {
+    throw new Error('Refusing to replace the current edition with an older window. Use --archive-only.');
+  }
+  const previousEdition = existing.latest?.id === window.end ? existing.latest :
+    (existing.editions || []).find(item => item.id === window.end);
 
   const runs = await Promise.all([
     safeCollect('federal_register', () => collectFederalRegister(window)),
     safeCollect('cpsc', () => collectCpsc(window)),
-    safeCollect('nws', collectNws),
+    archiveOnly ? skipHistoricalSource('nws', '实时预警不作为历史补录依据。') : safeCollect('nws', collectNws),
     safeCollect('amazon_seller_news', () => collectAmazon(window)),
     safeCollect('ustr', () => collectUstr(window)),
     safeCollect('port_la', () => collectPortLa(window)),
-    safeCollect('ongoing_watchlist', () => collectOngoingWatchlist(catalog, window)),
-    safeCollect('calendar_registry', () => collectCalendarRegistry(catalog, window))
+    archiveOnly ? skipHistoricalSource('ongoing_watchlist', '当前的持续事项检查不用于复原历史状态。') :
+      safeCollect('ongoing_watchlist', () => collectOngoingWatchlist(catalog, window)),
+    archiveOnly ? skipHistoricalSource('calendar_registry', '历史补录仅包含带发布日期的新闻。') :
+      safeCollect('calendar_registry', () => collectCalendarRegistry(catalog, window))
   ]);
 
-  const successful = runs.filter((run) => run.status === 'ok');
-  if (successful.length < 5) throw new Error(`Only ${successful.length} news sources succeeded; refusing to publish`);
+  flagUnexpectedEmptySources(runs, previousEdition);
+  const successful = runs.filter(isHealthySource);
+  const minimumSources = archiveOnly ? 2 : 5;
+  if (successful.length < minimumSources) {
+    const errors = runs.filter(run => !isHealthySource(run) && run.status !== 'skipped').map(run => run.id + ': ' + (run.error || run.warning));
+    throw new Error(`Only ${successful.length}/${minimumSources} news sources succeeded; keeping the previous edition. ${errors.join('; ')}`);
+  }
 
   const editionId = window.end;
-  assertSourceContinuity(runs, existing, editionId);
-  const previousLatestItems = new Map((existing.latest?.items || []).map((item) => [item.id, item]));
-  const selected = selectItems(runs.flatMap((run) => run.items), existing, editionId).map((item) => {
-    if (!item.emergency_push) return item;
-    return {
-      ...item,
-      detected_at: previousLatestItems.get(item.id)?.detected_at || now.toISOString()
-    };
-  });
+  const previousItems = new Map((previousEdition?.items || []).map(item => [item.id, item]));
+  const easternToday = zonedParts(now, EASTERN_TIMEZONE).date;
+  const candidates = runs.flatMap(run => run.items).filter(item => !archiveOnly ||
+    (item.published_date_et && compareDate(item.published_date_et, window.start, window.end)));
+  const selected = selectItems(candidates, existing, editionId)
+    .map(item => assignEmergencyTime(item, previousItems.get(item.id), now, easternToday, archiveOnly));
   const edition = {
     id: editionId,
     generated_at: now.toISOString(),
     mode: 'fixed-source-rules-with-watchlist-prototype',
     delivery_status: 'preview_only',
+    coverage_status: coverageStatus(runs),
+    ...(archiveOnly ? { archive_only: true } : {}),
     coverage: {
       start: window.start,
       end: window.end,
@@ -983,12 +990,10 @@ async function main() {
     source_runs: runs.map(({ items, ...run }) => run)
   };
 
-  const editions = [edition, ...(existing.editions || []).filter((item) => item.id !== editionId)]
-    .sort((left, right) => right.id.localeCompare(left.id))
-    .slice(0, HISTORY_LIMIT);
+  const editions = mergeEditions(existing, edition, HISTORY_LIMIT);
   const data = {
     schema_version: 2,
-    generated_at: now.toISOString(),
+    generated_at: archiveOnly ? existing.generated_at : now.toISOString(),
     mode: 'fixed-source-rules-with-watchlist-prototype',
     ai_summary_enabled: false,
     search_api_enabled: false,
@@ -1005,11 +1010,11 @@ async function main() {
       weekday_target: '16:00 Asia/Shanghai',
       monday_window: 'U.S. Friday through Sunday'
     },
-    latest: edition,
+    latest: archiveOnly ? existing.latest : edition,
     editions
   };
 
-  const unchanged = !hasFlag('force-write') && editionContentKey(existing.latest) === editionContentKey(edition);
+  const unchanged = !hasFlag('force-write') && editionContentKey(previousEdition) === editionContentKey(edition);
   if (!hasFlag('no-write') && !unchanged) {
     await fs.writeFile(DATA_JSON, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
     const safeJson = JSON.stringify(data).replace(/<\//g, '<\\/');
@@ -1021,6 +1026,8 @@ async function main() {
     ok: true,
     wrote_files: !hasFlag('no-write') && !unchanged,
     unchanged,
+    archive_only: archiveOnly,
+    coverage_status: edition.coverage_status,
     should_run_today: window.shouldRun,
     coverage: window,
     selected_items: selected.length,

@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
+import { assignEmergencyTime, coverageStatus, isHealthySource, mergeEditions, sourceHealthKey } from './news-editions.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE_DATA_PATH = path.join(ROOT, 'assets', 'news-data.json');
@@ -132,8 +133,11 @@ function canadaImpact(category, title) {
 
 async function collectCanadaNews(coverage) {
   const payload = await fetchWithRetry(CANADA_NEWS_API).then((response) => response.json());
-  const entries = payload.feed?.entry || [];
-  return entries.flatMap((entry) => {
+  const entries = payload.feed?.entry;
+  if (!Array.isArray(entries)) throw new Error('加拿大新闻来源未返回预期的新闻列表。');
+  const publicationDates = entries.map(entry => String(entry.publishedDate || '').slice(0, 10)).filter(Boolean).sort();
+  const warning = entries.length >= 100 && publicationDates[0] >= coverage.start ? '公开新闻列表未完整覆盖期初。' : '';
+  const items = entries.flatMap((entry) => {
     const title = cleanText(entry.title);
     // A backgrounder and its corresponding announcement report the same event.
     if (/^Backgrounder:/i.test(title)) return [];
@@ -178,6 +182,7 @@ async function collectCanadaNews(coverage) {
       active_until: null
     }];
   });
+  return { items, warning };
 }
 
 function weatherLabel(value) {
@@ -361,28 +366,52 @@ function selectBalancedItems(items) {
 
 function editionKey(edition) {
   if (!edition) return '';
-  return JSON.stringify({ id: edition.id, coverage: edition.coverage, items: edition.items, upcoming: edition.upcoming });
+  return JSON.stringify({ id: edition.id, coverage: edition.coverage, items: edition.items, upcoming: edition.upcoming,
+    source_health: sourceHealthKey(edition.source_runs) });
+}
+
+async function collectSource(id, name, url, collector) {
+  try {
+    const result = await collector();
+    const items = Array.isArray(result) ? result : result.items;
+    return { id, name, url, status: 'ok', warning: result.warning || '', relevant_count: items.length, items };
+  } catch (error) {
+    return { id, name, url, status: 'error', error: error.message, relevant_count: 0, items: [] };
+  }
 }
 
 async function main() {
   const now = new Date();
-  const [base, existing] = await Promise.all([
+  const archiveId = process.argv.find(arg => arg.startsWith('--archive-edition='))?.split('=')[1];
+  const archiveOnly = Boolean(archiveId);
+  const [usData, existing] = await Promise.all([
     readJson(BASE_DATA_PATH, null),
     readJson(DATA_PATH, { schema_version: 1, editions: [] })
   ]);
-  if (!base?.latest?.coverage || !Array.isArray(base.latest.items)) throw new Error('Base U.S. news data is unavailable');
+  const usEdition = archiveOnly ? usData?.editions?.find(item => item.id === archiveId && item.archive_only) : usData?.latest;
+  if (!usEdition?.coverage || !Array.isArray(usEdition.items)) throw new Error('Base U.S. news edition is unavailable');
+  if (archiveOnly && (!existing.latest || archiveId >= existing.latest.id)) throw new Error('Historical window must precede the current North America edition.');
+  const base = { latest: usEdition };
 
-  const coverage = base.latest.coverage;
+  const coverage = usEdition.coverage;
   const previousItems = (existing.editions || []).flatMap((edition) => edition.items || []);
   const [canadaNews, canadaWeather] = await Promise.all([
-    collectCanadaNews(coverage),
-    collectCanadaWeather(coverage, previousItems)
+    collectSource('canada_news', '加拿大政府新闻 API', CANADA_NEWS_API, () => collectCanadaNews(coverage)),
+    archiveOnly ? { id: 'canada_weather', name: '加拿大环境与气候变化部天气预警', url: CANADA_WEATHER_URL,
+      status: 'skipped', warning: '实时预警不作为历史补录依据。', items: [], relevant_count: 0 } :
+      collectSource('canada_weather', '加拿大环境与气候变化部天气预警', CANADA_WEATHER_URL, () => collectCanadaWeather(coverage, previousItems))
   ]);
+  const usGeneral = generalUsItems(base);
+  const usGaps = (usEdition.source_runs || []).filter(run => run.id !== 'amazon_seller_news' && !isHealthySource(run));
+  const sourceRuns = [
+    { id: 'us_general', name: '美国公共新闻来源', status: 'ok', url: 'https://labslyon.github.io/weather-monitor/news/',
+      warning: usGaps.length ? '美国公共来源仍有覆盖缺口。' : '', relevant_count: usGeneral.length },
+    ...[canadaNews, canadaWeather].map(({ items, ...run }) => run)
+  ];
   const previousById = new Map(previousItems.map((item) => [item.id, item]));
-  const candidates = [...generalUsItems(base), ...canadaNews, ...canadaWeather].map((item) => {
-    if (!item.emergency_push) return item;
-    return { ...item, detected_at: item.detected_at || previousById.get(item.id)?.detected_at || now.toISOString() };
-  });
+  const easternToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(now);
+  const candidates = [...usGeneral, ...canadaNews.items, ...canadaWeather.items]
+    .map(item => assignEmergencyTime(item, previousById.get(item.id), now, easternToday, archiveOnly));
   const items = selectBalancedItems(candidates);
   if (items.some((item) => AMAZON_PATTERN.test([item.source_name, item.title, item.fact_zh, item.impact_zh].join(' ')))) {
     throw new Error('Amazon-specific content reached the North America edition');
@@ -393,21 +422,17 @@ async function main() {
     generated_at: now.toISOString(),
     mode: 'north-america-general-team-rules',
     delivery_status: 'scf_ready',
+    coverage_status: coverageStatus(sourceRuns),
+    ...(archiveOnly ? { archive_only: true } : {}),
     coverage,
     items,
     upcoming: northAmericaCalendar(base, coverage.end),
-    source_runs: [
-      { id: 'us_general', name: '美国官方及行业来源（已过滤平台专属内容）', status: 'ok', relevant_count: generalUsItems(base).length },
-      { id: 'canada_news', name: '加拿大政府新闻 API', status: 'ok', relevant_count: canadaNews.length, url: CANADA_NEWS_API },
-      { id: 'canada_weather', name: '加拿大环境与气候变化部天气预警', status: 'ok', relevant_count: canadaWeather.length, url: CANADA_WEATHER_URL }
-    ]
+    source_runs: sourceRuns
   };
-  const editions = [edition, ...(existing.editions || []).filter((item) => item.id !== edition.id)]
-    .sort((left, right) => right.id.localeCompare(left.id))
-    .slice(0, HISTORY_LIMIT);
+  const editions = mergeEditions(existing, edition, HISTORY_LIMIT);
   const data = {
     schema_version: 1,
-    generated_at: now.toISOString(),
+    generated_at: archiveOnly ? existing.generated_at : now.toISOString(),
     mode: 'north-america-general-team-rules',
     audience: 'all_teams',
     excluded_content: 'marketplace_specific_operations',
@@ -418,21 +443,25 @@ async function main() {
       canada_weather_alerts: true,
       public_holidays: true
     },
-    latest: edition,
+    latest: archiveOnly ? existing.latest : edition,
     editions
   };
-  const unchanged = !hasFlag('force-write') && editionKey(existing.latest) === editionKey(edition);
+  const previousEdition = archiveOnly ? existing.editions?.find(item => item.id === archiveId) : existing.latest;
+  const unchanged = !hasFlag('force-write') && editionKey(previousEdition) === editionKey(edition);
   if (!hasFlag('no-write') && !unchanged) await fs.writeFile(DATA_PATH, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
   console.log(JSON.stringify({
     ok: true,
     wrote_file: !hasFlag('no-write') && !unchanged,
     unchanged,
+    archive_only: archiveOnly,
+    coverage_status: edition.coverage_status,
     coverage,
     selected_items: items.length,
     us_items: items.filter((item) => item.country_code === 'US').length,
     canada_items: items.filter((item) => item.country_code === 'CA').length,
-    canada_news_candidates: canadaNews.length,
-    canada_weather_candidates: canadaWeather.length,
+    canada_news_candidates: canadaNews.items.length,
+    canada_weather_candidates: canadaWeather.items.length,
+    sources_failed: sourceRuns.filter(run => run.status === 'error').map(run => ({ id: run.id, error: run.error })),
     upcoming: edition.upcoming.length
   }, null, 2));
 }
