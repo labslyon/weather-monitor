@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T22:02:25.052Z",
+  "generated_at": "2026-12-17T04:40:41.616Z",
   "mode": "north-america-general-team-rules",
   "audience": "all_teams",
   "excluded_content": "marketplace_specific_operations",
@@ -13,7 +13,7 @@
   },
   "latest": {
     "id": "2026-12-15",
-    "generated_at": "2026-12-16T22:02:25.052Z",
+    "generated_at": "2026-12-17T04:40:41.616Z",
     "mode": "north-america-general-team-rules",
     "delivery_status": "scf_ready",
     "coverage_status": "partial",
@@ -25,7 +25,7 @@
     },
     "items": [
       {
-        "id": "b0eb732585e135b4d536",
+        "id": "cae7f5bc4d1c3fbfdcdd",
         "source": "nws",
         "source_name": "美国国家气象局",
         "source_tier": "official",
@@ -34,14 +34,14 @@
         "category_zh": "物流天气",
         "status": "active_alert",
         "status_zh": "当前生效",
-        "published_at": "2026-12-16T12:29:00-08:00",
+        "published_at": "2026-12-16T15:59:00-08:00",
         "published_date_et": "2026-12-16",
         "publication_precision": "datetime",
-        "title": "Winter Storm Watch issued December 16 at 12:29PM PST until December 20 at 4:00PM PST by NWS Seattle WA",
-        "fact_zh": "美国国家气象局对华盛顿州发布冬季风暴观察预警，影响区域包括 Olympics。",
+        "title": "Winter Storm Watch issued December 16 at 3:59PM PST until December 20 at 4:00PM PST by NWS Spokane WA",
+        "fact_zh": "美国国家气象局对华盛顿州发布冬季风暴观察预警，具体影响县区见官方原文。",
         "impact_zh": "若货件途经相关港口、铁路或卡车线路，建议核对承运人时效、仓库预约及末端配送延误；这是天气风险预警，不代表港口已经停工。",
         "impact_is_inference": true,
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b1a6bcf7960a64615da0294cc7d218715ce5ad47.001.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.aa2944f1a4272bb01614c0d8496ac5fef9996a55.001.1",
         "priority": "high",
         "emergency_push": false,
         "emergency_title_zh": "",
@@ -59,7 +59,7 @@
         "country_zh": "美国"
       },
       {
-        "id": "82dbe8f6e6844a3b56fd",
+        "id": "6041161a7183aa5e2372",
         "source": "canada_weather",
         "source_name": "加拿大环境与气候变化部",
         "source_tier": "official",
@@ -73,18 +73,18 @@
         "published_at": null,
         "published_date_et": null,
         "publication_precision": "unknown",
-        "title": "Freezing rain - 魁北克省",
-        "fact_zh": "加拿大环境与气候变化部对魁北克省发布冻雨预警，当前页面涉及 8 个预报区域。",
+        "title": "Freezing rain - 不列颠哥伦比亚省",
+        "fact_zh": "加拿大环境与气候变化部对不列颠哥伦比亚省发布冻雨预警，当前页面涉及 1 个预报区域。",
         "impact_zh": "可能影响当地办公、道路运输和配送时效；建议相关团队核对人员安排、承运商通知及客户沟通。",
         "impact_is_inference": true,
-        "url": "https://weather.gc.ca/warnings/report_e.html?qcrm107=#657116831729565217202612150504",
+        "url": "https://weather.gc.ca/warnings/report_e.html?bcrm20=#11423621212846581202612160502",
         "priority": "high",
         "emergency_push": false,
         "emergency_title_zh": "",
         "action_zh": "",
-        "detected_at": "2026-12-16T01:54:32.598Z",
+        "detected_at": "2026-12-17T04:40:42.036Z",
         "tags": [
-          "魁北克省",
+          "不列颠哥伦比亚省",
           "冻雨预警",
           "黄色预警"
         ],
@@ -95,7 +95,7 @@
         "active_until": null
       },
       {
-        "id": "4ca3fb8831073af89064",
+        "id": "27602c9d4fb524050c51",
         "source": "canada_weather",
         "source_name": "加拿大环境与气候变化部",
         "source_tier": "official",
@@ -113,12 +113,12 @@
         "fact_zh": "加拿大环境与气候变化部对魁北克省发布强降雪预警，当前页面涉及 8 个预报区域。",
         "impact_zh": "可能影响当地办公、道路运输和配送时效；建议相关团队核对人员安排、承运商通知及客户沟通。",
         "impact_is_inference": true,
-        "url": "https://weather.gc.ca/warnings/report_e.html?qcrm117=#1916246061032288206202612150504",
+        "url": "https://weather.gc.ca/warnings/report_e.html?qcrm107=#1916246061032288206202612150504",
         "priority": "high",
         "emergency_push": false,
         "emergency_title_zh": "",
         "action_zh": "",
-        "detected_at": "2026-12-16T22:02:25.637Z",
+        "detected_at": "2026-12-17T04:40:42.036Z",
         "tags": [
           "魁北克省",
           "强降雪预警",
@@ -131,7 +131,7 @@
         "active_until": null
       },
       {
-        "id": "0a33261df8d57bae568c",
+        "id": "1aac4162db40a388c65c",
         "source": "canada_weather",
         "source_name": "加拿大环境与气候变化部",
         "source_tier": "official",
@@ -145,19 +145,19 @@
         "published_at": null,
         "published_date_et": null,
         "publication_precision": "unknown",
-        "title": "Winter storm - 魁北克省",
-        "fact_zh": "加拿大环境与气候变化部对魁北克省发布冬季风暴预警，当前页面涉及 2 个预报区域。",
+        "title": "Freezing rain - 魁北克省",
+        "fact_zh": "加拿大环境与气候变化部对魁北克省发布冻雨预警，当前页面涉及 4 个预报区域。",
         "impact_zh": "可能影响当地办公、道路运输和配送时效；建议相关团队核对人员安排、承运商通知及客户沟通。",
         "impact_is_inference": true,
-        "url": "https://weather.gc.ca/warnings/report_e.html?qcrm118=#1927139381661271891202612160504",
+        "url": "https://weather.gc.ca/warnings/report_e.html?qc42=#1632346921032288206202612150504",
         "priority": "high",
         "emergency_push": false,
         "emergency_title_zh": "",
         "action_zh": "",
-        "detected_at": "2026-12-16T22:02:25.637Z",
+        "detected_at": "2026-12-17T04:40:42.036Z",
         "tags": [
           "魁北克省",
-          "冬季风暴预警",
+          "冻雨预警",
           "黄色预警"
         ],
         "monitoring_reason": "active_alert",
@@ -264,14 +264,14 @@
         "url": "https://weather.gc.ca/index_e.html?alertTabName=public",
         "status": "ok",
         "warning": "",
-        "relevant_count": 3
+        "relevant_count": 4
       }
     ]
   },
   "editions": [
     {
       "id": "2026-12-15",
-      "generated_at": "2026-12-16T22:02:25.052Z",
+      "generated_at": "2026-12-17T04:40:41.616Z",
       "mode": "north-america-general-team-rules",
       "delivery_status": "scf_ready",
       "coverage_status": "partial",
@@ -283,7 +283,7 @@
       },
       "items": [
         {
-          "id": "b0eb732585e135b4d536",
+          "id": "cae7f5bc4d1c3fbfdcdd",
           "source": "nws",
           "source_name": "美国国家气象局",
           "source_tier": "official",
@@ -292,14 +292,14 @@
           "category_zh": "物流天气",
           "status": "active_alert",
           "status_zh": "当前生效",
-          "published_at": "2026-12-16T12:29:00-08:00",
+          "published_at": "2026-12-16T15:59:00-08:00",
           "published_date_et": "2026-12-16",
           "publication_precision": "datetime",
-          "title": "Winter Storm Watch issued December 16 at 12:29PM PST until December 20 at 4:00PM PST by NWS Seattle WA",
-          "fact_zh": "美国国家气象局对华盛顿州发布冬季风暴观察预警，影响区域包括 Olympics。",
+          "title": "Winter Storm Watch issued December 16 at 3:59PM PST until December 20 at 4:00PM PST by NWS Spokane WA",
+          "fact_zh": "美国国家气象局对华盛顿州发布冬季风暴观察预警，具体影响县区见官方原文。",
           "impact_zh": "若货件途经相关港口、铁路或卡车线路，建议核对承运人时效、仓库预约及末端配送延误；这是天气风险预警，不代表港口已经停工。",
           "impact_is_inference": true,
-          "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b1a6bcf7960a64615da0294cc7d218715ce5ad47.001.1",
+          "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.aa2944f1a4272bb01614c0d8496ac5fef9996a55.001.1",
           "priority": "high",
           "emergency_push": false,
           "emergency_title_zh": "",
@@ -317,7 +317,7 @@
           "country_zh": "美国"
         },
         {
-          "id": "82dbe8f6e6844a3b56fd",
+          "id": "6041161a7183aa5e2372",
           "source": "canada_weather",
           "source_name": "加拿大环境与气候变化部",
           "source_tier": "official",
@@ -331,18 +331,18 @@
           "published_at": null,
           "published_date_et": null,
           "publication_precision": "unknown",
-          "title": "Freezing rain - 魁北克省",
-          "fact_zh": "加拿大环境与气候变化部对魁北克省发布冻雨预警，当前页面涉及 8 个预报区域。",
+          "title": "Freezing rain - 不列颠哥伦比亚省",
+          "fact_zh": "加拿大环境与气候变化部对不列颠哥伦比亚省发布冻雨预警，当前页面涉及 1 个预报区域。",
           "impact_zh": "可能影响当地办公、道路运输和配送时效；建议相关团队核对人员安排、承运商通知及客户沟通。",
           "impact_is_inference": true,
-          "url": "https://weather.gc.ca/warnings/report_e.html?qcrm107=#657116831729565217202612150504",
+          "url": "https://weather.gc.ca/warnings/report_e.html?bcrm20=#11423621212846581202612160502",
           "priority": "high",
           "emergency_push": false,
           "emergency_title_zh": "",
           "action_zh": "",
-          "detected_at": "2026-12-16T01:54:32.598Z",
+          "detected_at": "2026-12-17T04:40:42.036Z",
           "tags": [
-            "魁北克省",
+            "不列颠哥伦比亚省",
             "冻雨预警",
             "黄色预警"
           ],
@@ -353,7 +353,7 @@
           "active_until": null
         },
         {
-          "id": "4ca3fb8831073af89064",
+          "id": "27602c9d4fb524050c51",
           "source": "canada_weather",
           "source_name": "加拿大环境与气候变化部",
           "source_tier": "official",
@@ -371,12 +371,12 @@
           "fact_zh": "加拿大环境与气候变化部对魁北克省发布强降雪预警，当前页面涉及 8 个预报区域。",
           "impact_zh": "可能影响当地办公、道路运输和配送时效；建议相关团队核对人员安排、承运商通知及客户沟通。",
           "impact_is_inference": true,
-          "url": "https://weather.gc.ca/warnings/report_e.html?qcrm117=#1916246061032288206202612150504",
+          "url": "https://weather.gc.ca/warnings/report_e.html?qcrm107=#1916246061032288206202612150504",
           "priority": "high",
           "emergency_push": false,
           "emergency_title_zh": "",
           "action_zh": "",
-          "detected_at": "2026-12-16T22:02:25.637Z",
+          "detected_at": "2026-12-17T04:40:42.036Z",
           "tags": [
             "魁北克省",
             "强降雪预警",
@@ -389,7 +389,7 @@
           "active_until": null
         },
         {
-          "id": "0a33261df8d57bae568c",
+          "id": "1aac4162db40a388c65c",
           "source": "canada_weather",
           "source_name": "加拿大环境与气候变化部",
           "source_tier": "official",
@@ -403,19 +403,19 @@
           "published_at": null,
           "published_date_et": null,
           "publication_precision": "unknown",
-          "title": "Winter storm - 魁北克省",
-          "fact_zh": "加拿大环境与气候变化部对魁北克省发布冬季风暴预警，当前页面涉及 2 个预报区域。",
+          "title": "Freezing rain - 魁北克省",
+          "fact_zh": "加拿大环境与气候变化部对魁北克省发布冻雨预警，当前页面涉及 4 个预报区域。",
           "impact_zh": "可能影响当地办公、道路运输和配送时效；建议相关团队核对人员安排、承运商通知及客户沟通。",
           "impact_is_inference": true,
-          "url": "https://weather.gc.ca/warnings/report_e.html?qcrm118=#1927139381661271891202612160504",
+          "url": "https://weather.gc.ca/warnings/report_e.html?qc42=#1632346921032288206202612150504",
           "priority": "high",
           "emergency_push": false,
           "emergency_title_zh": "",
           "action_zh": "",
-          "detected_at": "2026-12-16T22:02:25.637Z",
+          "detected_at": "2026-12-17T04:40:42.036Z",
           "tags": [
             "魁北克省",
-            "冬季风暴预警",
+            "冻雨预警",
             "黄色预警"
           ],
           "monitoring_reason": "active_alert",
@@ -522,7 +522,7 @@
           "url": "https://weather.gc.ca/index_e.html?alertTabName=public",
           "status": "ok",
           "warning": "",
-          "relevant_count": 3
+          "relevant_count": 4
         }
       ]
     },
