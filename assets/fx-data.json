@@ -1,59 +1,59 @@
 {
-  "generated_at": "2026-12-17 06:22 UTC",
+  "generated_at": "2026-12-18 05:45 UTC",
   "source": {
     "name": "European Central Bank",
     "page_url": "https://data.ecb.europa.eu/currency-converter",
-    "api_url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD%2BCAD%2BAUD%2BCNY.EUR.SP00.A?startPeriod=2025-12-01&endPeriod=2026-12-17&format=jsondata",
+    "api_url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD%2BCAD%2BAUD%2BCNY.EUR.SP00.A?startPeriod=2025-12-01&endPeriod=2026-12-18&format=jsondata",
     "method": "ECB euro reference rates converted into CNY cross rates",
     "note": "Reference rates for information purposes only; not transaction or settlement quotes."
   },
   "base_currency": "CNY",
   "direction": "1 foreign currency = CNY",
   "year": 2026,
-  "latest_date": "2026-12-16",
+  "latest_date": "2026-12-17",
   "current_month": "2026-12",
   "currencies": {
     "USD": {
       "country": "US",
       "name": "US Dollar",
       "pair": "USD/CNY",
-      "latest": 6.71179,
-      "latest_date": "2026-12-16",
+      "latest": 6.70507,
+      "latest_date": "2026-12-17",
       "month_start": 6.664619,
-      "month_change_pct": 0.7078,
+      "month_change_pct": 0.607,
       "previous_month_end": 6.652469,
-      "previous_month_change_pct": 0.8917,
+      "previous_month_change_pct": 0.7907,
       "month_min": 6.658724,
       "month_max": 6.71179,
-      "per_10000_change_cny": 471.71
+      "per_10000_change_cny": 404.51
     },
     "CAD": {
       "country": "CA",
       "name": "Canadian Dollar",
       "pair": "CAD/CNY",
-      "latest": 4.646724,
-      "latest_date": "2026-12-16",
+      "latest": 4.643906,
+      "latest_date": "2026-12-17",
       "month_start": 4.674662,
-      "month_change_pct": -0.5976,
+      "month_change_pct": -0.6579,
       "previous_month_end": 4.65938,
-      "previous_month_change_pct": -0.2716,
+      "previous_month_change_pct": -0.3321,
       "month_min": 4.640872,
       "month_max": 4.688483,
-      "per_10000_change_cny": -279.38
+      "per_10000_change_cny": -307.56
     },
     "AUD": {
       "country": "AU",
       "name": "Australian Dollar",
       "pair": "AUD/CNY",
-      "latest": 4.296059,
-      "latest_date": "2026-12-16",
+      "latest": 4.318321,
+      "latest_date": "2026-12-17",
       "month_start": 4.431567,
-      "month_change_pct": -3.0578,
+      "month_change_pct": -2.5554,
       "previous_month_end": 4.39784,
-      "previous_month_change_pct": -2.3143,
+      "previous_month_change_pct": -1.8081,
       "month_min": 4.296059,
       "month_max": 4.431567,
-      "per_10000_change_cny": -1355.08
+      "per_10000_change_cny": -1132.46
     }
   },
   "month_end": [
@@ -196,6 +196,12 @@
       "USD": 6.71179,
       "CAD": 4.646724,
       "AUD": 4.296059
+    },
+    {
+      "date": "2026-12-17",
+      "USD": 6.70507,
+      "CAD": 4.643906,
+      "AUD": 4.318321
     }
   ],
   "daily": [
@@ -1674,6 +1680,12 @@
       "USD": 6.71179,
       "CAD": 4.646724,
       "AUD": 4.296059
+    },
+    {
+      "date": "2026-12-17",
+      "USD": 6.70507,
+      "CAD": 4.643906,
+      "AUD": 4.318321
     }
   ]
 }
