@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T11:39:05.491Z",
+  "generated_at": "2026-12-21T20:47:52.760Z",
   "mode": "north-america-general-team-rules",
   "audience": "all_teams",
   "excluded_content": "marketplace_specific_operations",
@@ -13,19 +13,19 @@
   },
   "latest": {
     "id": "2026-12-20",
-    "generated_at": "2026-12-21T11:39:05.491Z",
+    "generated_at": "2026-12-21T20:47:52.760Z",
     "mode": "north-america-general-team-rules",
     "delivery_status": "scf_ready",
     "coverage_status": "partial",
     "coverage": {
-      "start": "2026-12-18",
+      "start": "2026-12-20",
       "end": "2026-12-20",
       "timezone": "America/New_York",
-      "reason": "Monday covers U.S. Friday through Sunday"
+      "reason": "Previous U.S. Eastern date"
     },
     "items": [
       {
-        "id": "94c7d731ef8e3e7580ff",
+        "id": "3397bc4da2ad9ed69713",
         "source": "nws",
         "source_name": "美国国家气象局",
         "source_tier": "official",
@@ -34,21 +34,21 @@
         "category_zh": "物流天气",
         "status": "active_alert",
         "status_zh": "当前生效",
-        "published_at": "2026-12-21T03:36:00-08:00",
+        "published_at": "2026-12-21T11:54:00-08:00",
         "published_date_et": "2026-12-21",
         "publication_precision": "datetime",
-        "title": "Winter Storm Warning issued December 21 at 3:36AM PST until December 21 at 4:00AM PST by NWS Seattle WA",
-        "fact_zh": "美国国家气象局对华盛顿州发布冬季风暴警报，具体影响县区见官方原文。",
+        "title": "Winter Storm Warning issued December 21 at 11:54AM PST until December 22 at 3:00AM PST by NWS Eureka CA",
+        "fact_zh": "美国国家气象局对加利福尼亚州发布冬季风暴警报，影响区域包括 Southeastern Interior Humboldt。",
         "impact_zh": "若货件途经相关港口、铁路或卡车线路，建议核对承运人时效、仓库预约及末端配送延误；这是天气风险预警，不代表港口已经停工。",
         "impact_is_inference": true,
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.133bf8b3106e8df481e50c22a0be9592ae0406ba.001.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b55f155828d987bc55f7165255e1ef146824091c.004.1",
         "priority": "high",
         "emergency_push": false,
         "emergency_title_zh": "",
         "action_zh": "",
         "tags": [
           "当前预警",
-          "WA"
+          "CA"
         ],
         "monitoring_reason": "new_publication",
         "monitoring_reason_zh": "美国 · 本期新发布",
@@ -95,7 +95,7 @@
         "active_until": null
       },
       {
-        "id": "1a0882bb1892cce81b81",
+        "id": "cb40d785fe69df5c3451",
         "source": "canada_weather",
         "source_name": "加拿大环境与气候变化部",
         "source_tier": "official",
@@ -113,12 +113,12 @@
         "fact_zh": "加拿大环境与气候变化部对阿尔伯塔省发布强降雪预警，当前页面涉及 8 个预报区域。",
         "impact_zh": "可能影响当地办公、道路运输和配送时效；建议相关团队核对人员安排、承运商通知及客户沟通。",
         "impact_is_inference": true,
-        "url": "https://weather.gc.ca/warnings/report_e.html?abrm260=#184953452688923568202612200519",
+        "url": "https://weather.gc.ca/warnings/report_e.html?abrm260=#1748322631263091061202612210519",
         "priority": "high",
         "emergency_push": false,
         "emergency_title_zh": "",
         "action_zh": "",
-        "detected_at": "2026-12-20T23:02:58.982Z",
+        "detected_at": "2026-12-21T20:47:55.805Z",
         "tags": [
           "阿尔伯塔省",
           "强降雪预警",
@@ -260,7 +260,7 @@
         "status": "ok",
         "url": "https://labslyon.github.io/weather-monitor/news/",
         "warning": "美国公共来源仍有覆盖缺口。",
-        "relevant_count": 5
+        "relevant_count": 2
       },
       {
         "id": "canada_news",
@@ -268,7 +268,7 @@
         "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?sort=publishedDate&orderBy=desc&pick=100&format=json",
         "status": "ok",
         "warning": "",
-        "relevant_count": 1
+        "relevant_count": 0
       },
       {
         "id": "canada_weather",
@@ -283,19 +283,19 @@
   "editions": [
     {
       "id": "2026-12-20",
-      "generated_at": "2026-12-21T11:39:05.491Z",
+      "generated_at": "2026-12-21T20:47:52.760Z",
       "mode": "north-america-general-team-rules",
       "delivery_status": "scf_ready",
       "coverage_status": "partial",
       "coverage": {
-        "start": "2026-12-18",
+        "start": "2026-12-20",
         "end": "2026-12-20",
         "timezone": "America/New_York",
-        "reason": "Monday covers U.S. Friday through Sunday"
+        "reason": "Previous U.S. Eastern date"
       },
       "items": [
         {
-          "id": "94c7d731ef8e3e7580ff",
+          "id": "3397bc4da2ad9ed69713",
           "source": "nws",
           "source_name": "美国国家气象局",
           "source_tier": "official",
@@ -304,21 +304,21 @@
           "category_zh": "物流天气",
           "status": "active_alert",
           "status_zh": "当前生效",
-          "published_at": "2026-12-21T03:36:00-08:00",
+          "published_at": "2026-12-21T11:54:00-08:00",
           "published_date_et": "2026-12-21",
           "publication_precision": "datetime",
-          "title": "Winter Storm Warning issued December 21 at 3:36AM PST until December 21 at 4:00AM PST by NWS Seattle WA",
-          "fact_zh": "美国国家气象局对华盛顿州发布冬季风暴警报，具体影响县区见官方原文。",
+          "title": "Winter Storm Warning issued December 21 at 11:54AM PST until December 22 at 3:00AM PST by NWS Eureka CA",
+          "fact_zh": "美国国家气象局对加利福尼亚州发布冬季风暴警报，影响区域包括 Southeastern Interior Humboldt。",
           "impact_zh": "若货件途经相关港口、铁路或卡车线路，建议核对承运人时效、仓库预约及末端配送延误；这是天气风险预警，不代表港口已经停工。",
           "impact_is_inference": true,
-          "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.133bf8b3106e8df481e50c22a0be9592ae0406ba.001.1",
+          "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b55f155828d987bc55f7165255e1ef146824091c.004.1",
           "priority": "high",
           "emergency_push": false,
           "emergency_title_zh": "",
           "action_zh": "",
           "tags": [
             "当前预警",
-            "WA"
+            "CA"
           ],
           "monitoring_reason": "new_publication",
           "monitoring_reason_zh": "美国 · 本期新发布",
@@ -365,7 +365,7 @@
           "active_until": null
         },
         {
-          "id": "1a0882bb1892cce81b81",
+          "id": "cb40d785fe69df5c3451",
           "source": "canada_weather",
           "source_name": "加拿大环境与气候变化部",
           "source_tier": "official",
@@ -383,12 +383,12 @@
           "fact_zh": "加拿大环境与气候变化部对阿尔伯塔省发布强降雪预警，当前页面涉及 8 个预报区域。",
           "impact_zh": "可能影响当地办公、道路运输和配送时效；建议相关团队核对人员安排、承运商通知及客户沟通。",
           "impact_is_inference": true,
-          "url": "https://weather.gc.ca/warnings/report_e.html?abrm260=#184953452688923568202612200519",
+          "url": "https://weather.gc.ca/warnings/report_e.html?abrm260=#1748322631263091061202612210519",
           "priority": "high",
           "emergency_push": false,
           "emergency_title_zh": "",
           "action_zh": "",
-          "detected_at": "2026-12-20T23:02:58.982Z",
+          "detected_at": "2026-12-21T20:47:55.805Z",
           "tags": [
             "阿尔伯塔省",
             "强降雪预警",
@@ -530,7 +530,7 @@
           "status": "ok",
           "url": "https://labslyon.github.io/weather-monitor/news/",
           "warning": "美国公共来源仍有覆盖缺口。",
-          "relevant_count": 5
+          "relevant_count": 2
         },
         {
           "id": "canada_news",
@@ -538,7 +538,7 @@
           "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?sort=publishedDate&orderBy=desc&pick=100&format=json",
           "status": "ok",
           "warning": "",
-          "relevant_count": 1
+          "relevant_count": 0
         },
         {
           "id": "canada_weather",
