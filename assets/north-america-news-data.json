@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T17:00:51.684Z",
+  "generated_at": "2026-12-23T22:34:42.735Z",
   "mode": "north-america-general-team-rules",
   "audience": "all_teams",
   "excluded_content": "marketplace_specific_operations",
@@ -13,7 +13,7 @@
   },
   "latest": {
     "id": "2026-12-22",
-    "generated_at": "2026-12-23T17:00:51.684Z",
+    "generated_at": "2026-12-23T22:34:42.735Z",
     "mode": "north-america-general-team-rules",
     "delivery_status": "scf_ready",
     "coverage_status": "partial",
@@ -131,39 +131,40 @@
         "active_until": null
       },
       {
-        "id": "7cf90b8e4992594a3e30",
-        "source": "federal_register",
-        "source_name": "美国联邦公报",
+        "id": "95937630c787e021854a",
+        "source": "canada_weather",
+        "source_name": "加拿大环境与气候变化部",
         "source_tier": "official",
-        "source_tier_zh": "官方来源",
-        "category": "logistics",
-        "category_zh": "物流与入仓",
-        "status": "final_rule",
-        "status_zh": "最终规则",
+        "source_tier_zh": "加拿大官方来源",
+        "country_code": "CA",
+        "country_zh": "加拿大",
+        "category": "weather",
+        "category_zh": "天气与运营",
+        "status": "active_alert",
+        "status_zh": "当前生效",
         "published_at": null,
-        "published_date_et": "2026-12-22",
-        "publication_precision": "date",
-        "title": "DPAS Directive Allocation Order and Additional Requirements for Recoverable Critical Minerals and Materials; Correction",
-        "fact_zh": "美国《联邦公报》发布“DPAS Directive Allocation Order and Additional Requirements for Recoverable Critical Minerals and Materials; Correction”，文件类型为最终规则。",
-        "impact_zh": "可能影响海运服务、港口衔接或运输成本；建议核对承运人、目的港和在途批次是否涉及。",
+        "published_date_et": null,
+        "publication_precision": "unknown",
+        "title": "Blizzard - 魁北克省",
+        "fact_zh": "加拿大环境与气候变化部对魁北克省发布暴风雪预警，当前页面涉及 1 个预报区域。",
+        "impact_zh": "可能影响当地办公、道路运输和配送时效；建议相关团队核对人员安排、承运商通知及客户沟通。",
         "impact_is_inference": true,
-        "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26073/dpas-directive-allocation-order-and-additional-requirements-for-recoverable-critical-minerals-and",
-        "priority": "high",
-        "emergency_push": false,
-        "emergency_title_zh": "",
-        "action_zh": "",
+        "url": "https://weather.gc.ca/warnings/report_e.html?qc13=#1315298981340289134202612230504",
+        "priority": "critical",
+        "emergency_push": true,
+        "emergency_title_zh": "魁北克省暴风雪预警升级",
+        "action_zh": "立即核对受影响地区的人员安全、运输节点和配送承诺，并持续查看加拿大官方预警。",
+        "detected_at": "2026-12-23T22:34:43.382Z",
         "tags": [
-          "最终规则",
-          "Commerce Department",
-          "Industry and Security Bureau"
+          "魁北克省",
+          "暴风雪预警",
+          "橙色预警"
         ],
-        "monitoring_reason": "new_publication",
-        "monitoring_reason_zh": "美国 · 本期新发布",
+        "monitoring_reason": "active_alert",
+        "monitoring_reason_zh": "加拿大 · 橙色预警",
         "effective_date": null,
         "deadline_date": null,
-        "active_until": null,
-        "country_code": "US",
-        "country_zh": "美国"
+        "active_until": null
       }
     ],
     "upcoming": [
@@ -275,14 +276,14 @@
         "url": "https://weather.gc.ca/index_e.html?alertTabName=public",
         "status": "ok",
         "warning": "",
-        "relevant_count": 7
+        "relevant_count": 11
       }
     ]
   },
   "editions": [
     {
       "id": "2026-12-22",
-      "generated_at": "2026-12-23T17:00:51.684Z",
+      "generated_at": "2026-12-23T22:34:42.735Z",
       "mode": "north-america-general-team-rules",
       "delivery_status": "scf_ready",
       "coverage_status": "partial",
@@ -400,39 +401,40 @@
           "active_until": null
         },
         {
-          "id": "7cf90b8e4992594a3e30",
-          "source": "federal_register",
-          "source_name": "美国联邦公报",
+          "id": "95937630c787e021854a",
+          "source": "canada_weather",
+          "source_name": "加拿大环境与气候变化部",
           "source_tier": "official",
-          "source_tier_zh": "官方来源",
-          "category": "logistics",
-          "category_zh": "物流与入仓",
-          "status": "final_rule",
-          "status_zh": "最终规则",
+          "source_tier_zh": "加拿大官方来源",
+          "country_code": "CA",
+          "country_zh": "加拿大",
+          "category": "weather",
+          "category_zh": "天气与运营",
+          "status": "active_alert",
+          "status_zh": "当前生效",
           "published_at": null,
-          "published_date_et": "2026-12-22",
-          "publication_precision": "date",
-          "title": "DPAS Directive Allocation Order and Additional Requirements for Recoverable Critical Minerals and Materials; Correction",
-          "fact_zh": "美国《联邦公报》发布“DPAS Directive Allocation Order and Additional Requirements for Recoverable Critical Minerals and Materials; Correction”，文件类型为最终规则。",
-          "impact_zh": "可能影响海运服务、港口衔接或运输成本；建议核对承运人、目的港和在途批次是否涉及。",
+          "published_date_et": null,
+          "publication_precision": "unknown",
+          "title": "Blizzard - 魁北克省",
+          "fact_zh": "加拿大环境与气候变化部对魁北克省发布暴风雪预警，当前页面涉及 1 个预报区域。",
+          "impact_zh": "可能影响当地办公、道路运输和配送时效；建议相关团队核对人员安排、承运商通知及客户沟通。",
           "impact_is_inference": true,
-          "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26073/dpas-directive-allocation-order-and-additional-requirements-for-recoverable-critical-minerals-and",
-          "priority": "high",
-          "emergency_push": false,
-          "emergency_title_zh": "",
-          "action_zh": "",
+          "url": "https://weather.gc.ca/warnings/report_e.html?qc13=#1315298981340289134202612230504",
+          "priority": "critical",
+          "emergency_push": true,
+          "emergency_title_zh": "魁北克省暴风雪预警升级",
+          "action_zh": "立即核对受影响地区的人员安全、运输节点和配送承诺，并持续查看加拿大官方预警。",
+          "detected_at": "2026-12-23T22:34:43.382Z",
           "tags": [
-            "最终规则",
-            "Commerce Department",
-            "Industry and Security Bureau"
+            "魁北克省",
+            "暴风雪预警",
+            "橙色预警"
           ],
-          "monitoring_reason": "new_publication",
-          "monitoring_reason_zh": "美国 · 本期新发布",
+          "monitoring_reason": "active_alert",
+          "monitoring_reason_zh": "加拿大 · 橙色预警",
           "effective_date": null,
           "deadline_date": null,
-          "active_until": null,
-          "country_code": "US",
-          "country_zh": "美国"
+          "active_until": null
         }
       ],
       "upcoming": [
@@ -544,7 +546,7 @@
           "url": "https://weather.gc.ca/index_e.html?alertTabName=public",
           "status": "ok",
           "warning": "",
-          "relevant_count": 7
+          "relevant_count": 11
         }
       ]
     },
