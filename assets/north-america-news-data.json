@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T08:19:54.459Z",
+  "generated_at": "2026-12-23T17:00:51.684Z",
   "mode": "north-america-general-team-rules",
   "audience": "all_teams",
   "excluded_content": "marketplace_specific_operations",
@@ -13,7 +13,7 @@
   },
   "latest": {
     "id": "2026-12-22",
-    "generated_at": "2026-12-23T08:19:54.459Z",
+    "generated_at": "2026-12-23T17:00:51.684Z",
     "mode": "north-america-general-team-rules",
     "delivery_status": "scf_ready",
     "coverage_status": "partial",
@@ -59,7 +59,7 @@
         "country_zh": "美国"
       },
       {
-        "id": "9af8d9d0f357652e2efb",
+        "id": "afe4b62983fc0cb0aeb6",
         "source": "canada_weather",
         "source_name": "加拿大环境与气候变化部",
         "source_tier": "official",
@@ -74,15 +74,15 @@
         "published_date_et": null,
         "publication_precision": "unknown",
         "title": "Snowfall - 不列颠哥伦比亚省",
-        "fact_zh": "加拿大环境与气候变化部对不列颠哥伦比亚省发布强降雪预警，当前页面涉及 2 个预报区域。",
+        "fact_zh": "加拿大环境与气候变化部对不列颠哥伦比亚省发布强降雪预警，当前页面涉及 3 个预报区域。",
         "impact_zh": "可能影响当地办公、道路运输和配送时效；建议相关团队核对人员安排、承运商通知及客户沟通。",
         "impact_is_inference": true,
-        "url": "https://weather.gc.ca/warnings/report_e.html?bcrm21=#13528971994679251202612220502",
+        "url": "https://weather.gc.ca/warnings/report_e.html?bc53=#2305007101748300602202612220502",
         "priority": "critical",
         "emergency_push": true,
         "emergency_title_zh": "不列颠哥伦比亚省强降雪预警升级",
         "action_zh": "立即核对受影响地区的人员安全、运输节点和配送承诺，并持续查看加拿大官方预警。",
-        "detected_at": "2026-12-22T18:45:24.322Z",
+        "detected_at": "2026-12-23T17:00:52.756Z",
         "tags": [
           "不列颠哥伦比亚省",
           "强降雪预警",
@@ -275,14 +275,14 @@
         "url": "https://weather.gc.ca/index_e.html?alertTabName=public",
         "status": "ok",
         "warning": "",
-        "relevant_count": 6
+        "relevant_count": 7
       }
     ]
   },
   "editions": [
     {
       "id": "2026-12-22",
-      "generated_at": "2026-12-23T08:19:54.459Z",
+      "generated_at": "2026-12-23T17:00:51.684Z",
       "mode": "north-america-general-team-rules",
       "delivery_status": "scf_ready",
       "coverage_status": "partial",
@@ -328,7 +328,7 @@
           "country_zh": "美国"
         },
         {
-          "id": "9af8d9d0f357652e2efb",
+          "id": "afe4b62983fc0cb0aeb6",
           "source": "canada_weather",
           "source_name": "加拿大环境与气候变化部",
           "source_tier": "official",
@@ -343,15 +343,15 @@
           "published_date_et": null,
           "publication_precision": "unknown",
           "title": "Snowfall - 不列颠哥伦比亚省",
-          "fact_zh": "加拿大环境与气候变化部对不列颠哥伦比亚省发布强降雪预警，当前页面涉及 2 个预报区域。",
+          "fact_zh": "加拿大环境与气候变化部对不列颠哥伦比亚省发布强降雪预警，当前页面涉及 3 个预报区域。",
           "impact_zh": "可能影响当地办公、道路运输和配送时效；建议相关团队核对人员安排、承运商通知及客户沟通。",
           "impact_is_inference": true,
-          "url": "https://weather.gc.ca/warnings/report_e.html?bcrm21=#13528971994679251202612220502",
+          "url": "https://weather.gc.ca/warnings/report_e.html?bc53=#2305007101748300602202612220502",
           "priority": "critical",
           "emergency_push": true,
           "emergency_title_zh": "不列颠哥伦比亚省强降雪预警升级",
           "action_zh": "立即核对受影响地区的人员安全、运输节点和配送承诺，并持续查看加拿大官方预警。",
-          "detected_at": "2026-12-22T18:45:24.322Z",
+          "detected_at": "2026-12-23T17:00:52.756Z",
           "tags": [
             "不列颠哥伦比亚省",
             "强降雪预警",
@@ -544,7 +544,7 @@
           "url": "https://weather.gc.ca/index_e.html?alertTabName=public",
           "status": "ok",
           "warning": "",
-          "relevant_count": 6
+          "relevant_count": 7
         }
       ]
     },
