@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T13:15:03.806Z",
+  "generated_at": "2026-12-24T23:54:04.488Z",
   "mode": "north-america-general-team-rules",
   "audience": "all_teams",
   "excluded_content": "marketplace_specific_operations",
@@ -13,7 +13,7 @@
   },
   "latest": {
     "id": "2026-12-23",
-    "generated_at": "2026-12-24T13:15:03.806Z",
+    "generated_at": "2026-12-24T23:54:04.488Z",
     "mode": "north-america-general-team-rules",
     "delivery_status": "scf_ready",
     "coverage_status": "partial",
@@ -58,42 +58,6 @@
         "active_until": null,
         "country_code": "US",
         "country_zh": "美国"
-      },
-      {
-        "id": "afe4b62983fc0cb0aeb6",
-        "source": "canada_weather",
-        "source_name": "加拿大环境与气候变化部",
-        "source_tier": "official",
-        "source_tier_zh": "加拿大官方来源",
-        "country_code": "CA",
-        "country_zh": "加拿大",
-        "category": "weather",
-        "category_zh": "天气与运营",
-        "status": "active_alert",
-        "status_zh": "当前生效",
-        "published_at": null,
-        "published_date_et": null,
-        "publication_precision": "unknown",
-        "title": "Snowfall - 不列颠哥伦比亚省",
-        "fact_zh": "加拿大环境与气候变化部对不列颠哥伦比亚省发布强降雪预警，当前页面涉及 1 个预报区域。",
-        "impact_zh": "可能影响当地办公、道路运输和配送时效；建议相关团队核对人员安排、承运商通知及客户沟通。",
-        "impact_is_inference": true,
-        "url": "https://weather.gc.ca/warnings/report_e.html?bc53=#2305007101748300602202612220502",
-        "priority": "critical",
-        "emergency_push": true,
-        "emergency_title_zh": "不列颠哥伦比亚省强降雪预警升级",
-        "action_zh": "立即核对受影响地区的人员安全、运输节点和配送承诺，并持续查看加拿大官方预警。",
-        "detected_at": "2026-12-23T17:00:52.756Z",
-        "tags": [
-          "不列颠哥伦比亚省",
-          "强降雪预警",
-          "橙色预警"
-        ],
-        "monitoring_reason": "active_alert",
-        "monitoring_reason_zh": "加拿大 · 橙色预警",
-        "effective_date": null,
-        "deadline_date": null,
-        "active_until": null
       },
       {
         "id": "67412a0a89b2d149aca7",
@@ -166,6 +130,41 @@
         "effective_date": null,
         "deadline_date": null,
         "active_until": null
+      },
+      {
+        "id": "9c8caf27f3ba93253796",
+        "source": "federal_register",
+        "source_name": "美国联邦公报",
+        "source_tier": "official",
+        "source_tier_zh": "官方来源",
+        "category": "logistics",
+        "category_zh": "物流与入仓",
+        "status": "final_rule",
+        "status_zh": "最终规则",
+        "published_at": null,
+        "published_date_et": "2026-12-23",
+        "publication_precision": "date",
+        "title": "Southern California Annual Firework Events for the Los Angeles Long Beach Captain of the Port Zone",
+        "fact_zh": "美国《联邦公报》发布“Southern California Annual Firework Events for the Los Angeles Long Beach Captain of the Port Zone”，文件类型为最终规则。",
+        "impact_zh": "可能影响海运服务、港口衔接或运输成本；建议核对承运人、目的港和在途批次是否涉及。",
+        "impact_is_inference": true,
+        "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26190/southern-california-annual-firework-events-for-the-los-angeles-long-beach-captain-of-the-port-zone",
+        "priority": "high",
+        "emergency_push": false,
+        "emergency_title_zh": "",
+        "action_zh": "",
+        "tags": [
+          "最终规则",
+          "Homeland Security Department",
+          "Coast Guard"
+        ],
+        "monitoring_reason": "new_publication",
+        "monitoring_reason_zh": "美国 · 本期新发布",
+        "effective_date": null,
+        "deadline_date": null,
+        "active_until": null,
+        "country_code": "US",
+        "country_zh": "美国"
       }
     ],
     "upcoming": [
@@ -277,14 +276,14 @@
         "url": "https://weather.gc.ca/index_e.html?alertTabName=public",
         "status": "ok",
         "warning": "",
-        "relevant_count": 9
+        "relevant_count": 7
       }
     ]
   },
   "editions": [
     {
       "id": "2026-12-23",
-      "generated_at": "2026-12-24T13:15:03.806Z",
+      "generated_at": "2026-12-24T23:54:04.488Z",
       "mode": "north-america-general-team-rules",
       "delivery_status": "scf_ready",
       "coverage_status": "partial",
@@ -329,42 +328,6 @@
           "active_until": null,
           "country_code": "US",
           "country_zh": "美国"
-        },
-        {
-          "id": "afe4b62983fc0cb0aeb6",
-          "source": "canada_weather",
-          "source_name": "加拿大环境与气候变化部",
-          "source_tier": "official",
-          "source_tier_zh": "加拿大官方来源",
-          "country_code": "CA",
-          "country_zh": "加拿大",
-          "category": "weather",
-          "category_zh": "天气与运营",
-          "status": "active_alert",
-          "status_zh": "当前生效",
-          "published_at": null,
-          "published_date_et": null,
-          "publication_precision": "unknown",
-          "title": "Snowfall - 不列颠哥伦比亚省",
-          "fact_zh": "加拿大环境与气候变化部对不列颠哥伦比亚省发布强降雪预警，当前页面涉及 1 个预报区域。",
-          "impact_zh": "可能影响当地办公、道路运输和配送时效；建议相关团队核对人员安排、承运商通知及客户沟通。",
-          "impact_is_inference": true,
-          "url": "https://weather.gc.ca/warnings/report_e.html?bc53=#2305007101748300602202612220502",
-          "priority": "critical",
-          "emergency_push": true,
-          "emergency_title_zh": "不列颠哥伦比亚省强降雪预警升级",
-          "action_zh": "立即核对受影响地区的人员安全、运输节点和配送承诺，并持续查看加拿大官方预警。",
-          "detected_at": "2026-12-23T17:00:52.756Z",
-          "tags": [
-            "不列颠哥伦比亚省",
-            "强降雪预警",
-            "橙色预警"
-          ],
-          "monitoring_reason": "active_alert",
-          "monitoring_reason_zh": "加拿大 · 橙色预警",
-          "effective_date": null,
-          "deadline_date": null,
-          "active_until": null
         },
         {
           "id": "67412a0a89b2d149aca7",
@@ -437,6 +400,41 @@
           "effective_date": null,
           "deadline_date": null,
           "active_until": null
+        },
+        {
+          "id": "9c8caf27f3ba93253796",
+          "source": "federal_register",
+          "source_name": "美国联邦公报",
+          "source_tier": "official",
+          "source_tier_zh": "官方来源",
+          "category": "logistics",
+          "category_zh": "物流与入仓",
+          "status": "final_rule",
+          "status_zh": "最终规则",
+          "published_at": null,
+          "published_date_et": "2026-12-23",
+          "publication_precision": "date",
+          "title": "Southern California Annual Firework Events for the Los Angeles Long Beach Captain of the Port Zone",
+          "fact_zh": "美国《联邦公报》发布“Southern California Annual Firework Events for the Los Angeles Long Beach Captain of the Port Zone”，文件类型为最终规则。",
+          "impact_zh": "可能影响海运服务、港口衔接或运输成本；建议核对承运人、目的港和在途批次是否涉及。",
+          "impact_is_inference": true,
+          "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26190/southern-california-annual-firework-events-for-the-los-angeles-long-beach-captain-of-the-port-zone",
+          "priority": "high",
+          "emergency_push": false,
+          "emergency_title_zh": "",
+          "action_zh": "",
+          "tags": [
+            "最终规则",
+            "Homeland Security Department",
+            "Coast Guard"
+          ],
+          "monitoring_reason": "new_publication",
+          "monitoring_reason_zh": "美国 · 本期新发布",
+          "effective_date": null,
+          "deadline_date": null,
+          "active_until": null,
+          "country_code": "US",
+          "country_zh": "美国"
         }
       ],
       "upcoming": [
@@ -548,7 +546,7 @@
           "url": "https://weather.gc.ca/index_e.html?alertTabName=public",
           "status": "ok",
           "warning": "",
-          "relevant_count": 9
+          "relevant_count": 7
         }
       ]
     },
