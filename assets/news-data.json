@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-24T23:54:03.454Z",
+  "generated_at": "2026-12-25T04:40:07.764Z",
   "mode": "fixed-source-rules-with-watchlist-prototype",
   "ai_summary_enabled": false,
   "search_api_enabled": false,
@@ -19,7 +19,7 @@
   },
   "latest": {
     "id": "2026-12-23",
-    "generated_at": "2026-12-24T23:54:03.454Z",
+    "generated_at": "2026-12-25T04:40:07.764Z",
     "mode": "fixed-source-rules-with-watchlist-prototype",
     "delivery_status": "preview_only",
     "coverage_status": "partial",
@@ -31,7 +31,7 @@
     },
     "items": [
       {
-        "id": "5b5c66e4885962d73bcf",
+        "id": "ee31d40e32b8f82220fb",
         "source": "nws",
         "source_name": "美国国家气象局",
         "source_tier": "official",
@@ -40,21 +40,21 @@
         "category_zh": "物流天气",
         "status": "active_alert",
         "status_zh": "当前生效",
-        "published_at": "2026-12-24T15:48:00-08:00",
+        "published_at": "2026-12-24T20:24:00-08:00",
         "published_date_et": "2026-12-24",
         "publication_precision": "datetime",
-        "title": "High Wind Warning issued December 24 at 3:48PM PST until December 24 at 4:00PM PST by NWS Eureka CA",
-        "fact_zh": "美国国家气象局对加利福尼亚州发布大风警报，影响区域包括 Interior Del Norte。",
+        "title": "High Wind Watch issued December 24 at 8:24PM PST until December 26 at 11:00AM PST by NWS Seattle WA",
+        "fact_zh": "美国国家气象局对华盛顿州发布High Wind Watch，具体影响县区见官方原文。",
         "impact_zh": "若货件途经相关港口、铁路或卡车线路，建议核对承运人时效、仓库预约及末端配送延误；这是天气风险预警，不代表港口已经停工。",
         "impact_is_inference": true,
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5c0970e04dca32e402ee77c60619dfbfec4f3c5e.001.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fab855e23552e22c1ef6d79366a381af251f8ff4.001.1",
         "priority": "high",
         "emergency_push": false,
         "emergency_title_zh": "",
         "action_zh": "",
         "tags": [
           "当前预警",
-          "CA"
+          "WA"
         ],
         "monitoring_reason": "new_publication",
         "monitoring_reason_zh": "本期新发布",
@@ -63,7 +63,7 @@
         "active_until": null
       },
       {
-        "id": "ed8018ef177e12849663",
+        "id": "984673332daaeb37b34c",
         "source": "nws",
         "source_name": "美国国家气象局",
         "source_tier": "official",
@@ -72,21 +72,22 @@
         "category_zh": "物流天气",
         "status": "active_alert",
         "status_zh": "当前生效",
-        "published_at": "2026-12-24T15:48:00-08:00",
+        "published_at": "2026-12-24T23:12:00-05:00",
         "published_date_et": "2026-12-24",
         "publication_precision": "datetime",
-        "title": "High Wind Watch issued December 24 at 3:48PM PST until December 26 at 4:00AM PST by NWS Eureka CA",
-        "fact_zh": "美国国家气象局对加利福尼亚州发布High Wind Watch，影响区域包括 Coastal Del Norte。",
+        "title": "Flood Watch issued December 24 at 11:12PM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ",
+        "fact_zh": "美国国家气象局对新泽西州、宾夕法尼亚州发布Flood Watch，具体影响县区见官方原文。",
         "impact_zh": "若货件途经相关港口、铁路或卡车线路，建议核对承运人时效、仓库预约及末端配送延误；这是天气风险预警，不代表港口已经停工。",
         "impact_is_inference": true,
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5c0970e04dca32e402ee77c60619dfbfec4f3c5e.002.2",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c9febcbff5fa4f0984af5207d2bda81eac76ae1e.002.1",
         "priority": "high",
         "emergency_push": false,
         "emergency_title_zh": "",
         "action_zh": "",
         "tags": [
           "当前预警",
-          "CA"
+          "NJ",
+          "PA"
         ],
         "monitoring_reason": "new_publication",
         "monitoring_reason_zh": "本期新发布",
@@ -242,7 +243,7 @@
         "status": "ok",
         "fetched_count": 142,
         "relevant_count": 3,
-        "elapsed_ms": 267,
+        "elapsed_ms": 278,
         "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=1000&order=newest&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-23&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-23",
         "warning": ""
       },
@@ -252,7 +253,7 @@
         "status": "ok",
         "fetched_count": 0,
         "relevant_count": 0,
-        "elapsed_ms": 102,
+        "elapsed_ms": 228,
         "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-12-23&RecallDateEnd=2026-12-23",
         "warning": ""
       },
@@ -260,9 +261,9 @@
         "id": "nws",
         "name": "美国国家气象局",
         "status": "ok",
-        "fetched_count": 878,
+        "fetched_count": 782,
         "relevant_count": 2,
-        "elapsed_ms": 723,
+        "elapsed_ms": 1347,
         "url": "https://api.weather.gov/alerts/active?status=actual",
         "warning": ""
       },
@@ -272,7 +273,7 @@
         "status": "ok",
         "fetched_count": 14,
         "relevant_count": 0,
-        "elapsed_ms": 665,
+        "elapsed_ms": 854,
         "url": "https://sellercentral.amazon.com/seller-forums/discussions?categories=amzn1.spce.category.8b1ad9d2",
         "warning": ""
       },
@@ -282,7 +283,7 @@
         "status": "ok",
         "fetched_count": 30,
         "relevant_count": 0,
-        "elapsed_ms": 212,
+        "elapsed_ms": 220,
         "url": "https://ustr.gov/about-us/policy-offices/press-office/press-releases",
         "warning": ""
       },
@@ -292,7 +293,7 @@
         "status": "error",
         "fetched_count": 0,
         "relevant_count": 0,
-        "elapsed_ms": 242,
+        "elapsed_ms": 260,
         "url": "https://portoflosangeles.org/news/news-release-archive",
         "error": "https://portoflosangeles.org/news/news-release-archive failed: HTTP 403 Forbidden"
       },
@@ -302,7 +303,7 @@
         "status": "ok",
         "fetched_count": 0,
         "relevant_count": 0,
-        "elapsed_ms": 1,
+        "elapsed_ms": 2,
         "url": "https://www.stgusa.com/alerts/",
         "warning": ""
       },
@@ -312,7 +313,7 @@
         "status": "ok",
         "fetched_count": 1,
         "relevant_count": 1,
-        "elapsed_ms": 354,
+        "elapsed_ms": 380,
         "url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
         "warning": "",
         "verified_event_ids": [],
@@ -323,7 +324,7 @@
   "editions": [
     {
       "id": "2026-12-23",
-      "generated_at": "2026-12-24T23:54:03.454Z",
+      "generated_at": "2026-12-25T04:40:07.764Z",
       "mode": "fixed-source-rules-with-watchlist-prototype",
       "delivery_status": "preview_only",
       "coverage_status": "partial",
@@ -335,7 +336,7 @@
       },
       "items": [
         {
-          "id": "5b5c66e4885962d73bcf",
+          "id": "ee31d40e32b8f82220fb",
           "source": "nws",
           "source_name": "美国国家气象局",
           "source_tier": "official",
@@ -344,21 +345,21 @@
           "category_zh": "物流天气",
           "status": "active_alert",
           "status_zh": "当前生效",
-          "published_at": "2026-12-24T15:48:00-08:00",
+          "published_at": "2026-12-24T20:24:00-08:00",
           "published_date_et": "2026-12-24",
           "publication_precision": "datetime",
-          "title": "High Wind Warning issued December 24 at 3:48PM PST until December 24 at 4:00PM PST by NWS Eureka CA",
-          "fact_zh": "美国国家气象局对加利福尼亚州发布大风警报，影响区域包括 Interior Del Norte。",
+          "title": "High Wind Watch issued December 24 at 8:24PM PST until December 26 at 11:00AM PST by NWS Seattle WA",
+          "fact_zh": "美国国家气象局对华盛顿州发布High Wind Watch，具体影响县区见官方原文。",
           "impact_zh": "若货件途经相关港口、铁路或卡车线路，建议核对承运人时效、仓库预约及末端配送延误；这是天气风险预警，不代表港口已经停工。",
           "impact_is_inference": true,
-          "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5c0970e04dca32e402ee77c60619dfbfec4f3c5e.001.1",
+          "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fab855e23552e22c1ef6d79366a381af251f8ff4.001.1",
           "priority": "high",
           "emergency_push": false,
           "emergency_title_zh": "",
           "action_zh": "",
           "tags": [
             "当前预警",
-            "CA"
+            "WA"
           ],
           "monitoring_reason": "new_publication",
           "monitoring_reason_zh": "本期新发布",
@@ -367,7 +368,7 @@
           "active_until": null
         },
         {
-          "id": "ed8018ef177e12849663",
+          "id": "984673332daaeb37b34c",
           "source": "nws",
           "source_name": "美国国家气象局",
           "source_tier": "official",
@@ -376,21 +377,22 @@
           "category_zh": "物流天气",
           "status": "active_alert",
           "status_zh": "当前生效",
-          "published_at": "2026-12-24T15:48:00-08:00",
+          "published_at": "2026-12-24T23:12:00-05:00",
           "published_date_et": "2026-12-24",
           "publication_precision": "datetime",
-          "title": "High Wind Watch issued December 24 at 3:48PM PST until December 26 at 4:00AM PST by NWS Eureka CA",
-          "fact_zh": "美国国家气象局对加利福尼亚州发布High Wind Watch，影响区域包括 Coastal Del Norte。",
+          "title": "Flood Watch issued December 24 at 11:12PM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ",
+          "fact_zh": "美国国家气象局对新泽西州、宾夕法尼亚州发布Flood Watch，具体影响县区见官方原文。",
           "impact_zh": "若货件途经相关港口、铁路或卡车线路，建议核对承运人时效、仓库预约及末端配送延误；这是天气风险预警，不代表港口已经停工。",
           "impact_is_inference": true,
-          "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5c0970e04dca32e402ee77c60619dfbfec4f3c5e.002.2",
+          "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c9febcbff5fa4f0984af5207d2bda81eac76ae1e.002.1",
           "priority": "high",
           "emergency_push": false,
           "emergency_title_zh": "",
           "action_zh": "",
           "tags": [
             "当前预警",
-            "CA"
+            "NJ",
+            "PA"
           ],
           "monitoring_reason": "new_publication",
           "monitoring_reason_zh": "本期新发布",
@@ -546,7 +548,7 @@
           "status": "ok",
           "fetched_count": 142,
           "relevant_count": 3,
-          "elapsed_ms": 267,
+          "elapsed_ms": 278,
           "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=1000&order=newest&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-23&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-23",
           "warning": ""
         },
@@ -556,7 +558,7 @@
           "status": "ok",
           "fetched_count": 0,
           "relevant_count": 0,
-          "elapsed_ms": 102,
+          "elapsed_ms": 228,
           "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-12-23&RecallDateEnd=2026-12-23",
           "warning": ""
         },
@@ -564,9 +566,9 @@
           "id": "nws",
           "name": "美国国家气象局",
           "status": "ok",
-          "fetched_count": 878,
+          "fetched_count": 782,
           "relevant_count": 2,
-          "elapsed_ms": 723,
+          "elapsed_ms": 1347,
           "url": "https://api.weather.gov/alerts/active?status=actual",
           "warning": ""
         },
@@ -576,7 +578,7 @@
           "status": "ok",
           "fetched_count": 14,
           "relevant_count": 0,
-          "elapsed_ms": 665,
+          "elapsed_ms": 854,
           "url": "https://sellercentral.amazon.com/seller-forums/discussions?categories=amzn1.spce.category.8b1ad9d2",
           "warning": ""
         },
@@ -586,7 +588,7 @@
           "status": "ok",
           "fetched_count": 30,
           "relevant_count": 0,
-          "elapsed_ms": 212,
+          "elapsed_ms": 220,
           "url": "https://ustr.gov/about-us/policy-offices/press-office/press-releases",
           "warning": ""
         },
@@ -596,7 +598,7 @@
           "status": "error",
           "fetched_count": 0,
           "relevant_count": 0,
-          "elapsed_ms": 242,
+          "elapsed_ms": 260,
           "url": "https://portoflosangeles.org/news/news-release-archive",
           "error": "https://portoflosangeles.org/news/news-release-archive failed: HTTP 403 Forbidden"
         },
@@ -606,7 +608,7 @@
           "status": "ok",
           "fetched_count": 0,
           "relevant_count": 0,
-          "elapsed_ms": 1,
+          "elapsed_ms": 2,
           "url": "https://www.stgusa.com/alerts/",
           "warning": ""
         },
@@ -616,7 +618,7 @@
           "status": "ok",
           "fetched_count": 1,
           "relevant_count": 1,
-          "elapsed_ms": 354,
+          "elapsed_ms": 380,
           "url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
           "warning": "",
           "verified_event_ids": [],
