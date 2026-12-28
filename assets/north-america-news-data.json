@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T20:21:23.304Z",
+  "generated_at": "2026-12-28T01:56:30.823Z",
   "mode": "north-america-general-team-rules",
   "audience": "all_teams",
   "excluded_content": "marketplace_specific_operations",
@@ -13,7 +13,7 @@
   },
   "latest": {
     "id": "2026-12-27",
-    "generated_at": "2026-12-27T20:21:23.304Z",
+    "generated_at": "2026-12-28T01:56:30.823Z",
     "mode": "north-america-general-team-rules",
     "delivery_status": "scf_ready",
     "coverage_status": "partial",
@@ -25,7 +25,7 @@
     },
     "items": [
       {
-        "id": "9e353b4eb39286183f66",
+        "id": "bfb13f476c36e53bfefe",
         "source": "nws",
         "source_name": "美国国家气象局",
         "source_tier": "official",
@@ -34,21 +34,21 @@
         "category_zh": "物流天气",
         "status": "active_alert",
         "status_zh": "当前生效",
-        "published_at": "2026-12-27T11:55:00-08:00",
+        "published_at": "2026-12-27T20:43:00-05:00",
         "published_date_et": "2026-12-27",
         "publication_precision": "datetime",
-        "title": "High Wind Watch issued December 27 at 11:55AM PST until December 30 at 7:00PM PST by NWS Hanford CA",
-        "fact_zh": "美国国家气象局对加利福尼亚州发布High Wind Watch，具体影响县区见官方原文。",
+        "title": "Blizzard Warning issued December 27 at 8:43PM EST until December 28 at 12:00PM EST by NWS Baltimore MD/Washington DC",
+        "fact_zh": "美国国家气象局对弗吉尼亚州发布暴风雪警报，具体影响县区见官方原文。",
         "impact_zh": "若货件途经相关港口、铁路或卡车线路，建议核对承运人时效、仓库预约及末端配送延误；这是天气风险预警，不代表港口已经停工。",
         "impact_is_inference": true,
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d062c4c281fa2b29fced6553c5965c7a3ed76e3c.001.3",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6cb5c775557c072ea1909ce415910cb333ec6624.002.2",
         "priority": "high",
         "emergency_push": false,
         "emergency_title_zh": "",
         "action_zh": "",
         "tags": [
           "当前预警",
-          "CA"
+          "VA"
         ],
         "monitoring_reason": "new_publication",
         "monitoring_reason_zh": "美国 · 本期新发布",
@@ -59,7 +59,43 @@
         "country_zh": "美国"
       },
       {
-        "id": "fc668cfe05d24ef3fd4f",
+        "id": "ef5ef0fde436fc1ccf68",
+        "source": "canada_weather",
+        "source_name": "加拿大环境与气候变化部",
+        "source_tier": "official",
+        "source_tier_zh": "加拿大官方来源",
+        "country_code": "CA",
+        "country_zh": "加拿大",
+        "category": "weather",
+        "category_zh": "天气与运营",
+        "status": "active_alert",
+        "status_zh": "当前生效",
+        "published_at": null,
+        "published_date_et": null,
+        "publication_precision": "unknown",
+        "title": "Snowfall - 魁北克省",
+        "fact_zh": "加拿大环境与气候变化部对魁北克省发布强降雪预警，当前页面涉及 6 个预报区域。",
+        "impact_zh": "可能影响当地办公、道路运输和配送时效；建议相关团队核对人员安排、承运商通知及客户沟通。",
+        "impact_is_inference": true,
+        "url": "https://weather.gc.ca/warnings/report_e.html?qcrm84=#184529392374556880202612270504",
+        "priority": "high",
+        "emergency_push": false,
+        "emergency_title_zh": "",
+        "action_zh": "",
+        "detected_at": "2026-12-28T01:56:31.400Z",
+        "tags": [
+          "魁北克省",
+          "强降雪预警",
+          "黄色预警"
+        ],
+        "monitoring_reason": "active_alert",
+        "monitoring_reason_zh": "加拿大 · 黄色预警",
+        "effective_date": null,
+        "deadline_date": null,
+        "active_until": null
+      },
+      {
+        "id": "63bf5a344bb0f809fbf2",
         "source": "nws",
         "source_name": "美国国家气象局",
         "source_tier": "official",
@@ -68,21 +104,21 @@
         "category_zh": "物流天气",
         "status": "active_alert",
         "status_zh": "当前生效",
-        "published_at": "2026-12-27T11:55:00-08:00",
+        "published_at": "2026-12-27T20:43:00-05:00",
         "published_date_et": "2026-12-27",
         "publication_precision": "datetime",
-        "title": "Winter Storm Watch issued December 27 at 11:55AM PST until January 2 at 4:00AM PST by NWS Reno NV",
-        "fact_zh": "美国国家气象局对加利福尼亚州发布冬季风暴观察预警，具体影响县区见官方原文。",
+        "title": "Winter Storm Warning issued December 27 at 8:43PM EST until December 29 at 7:00AM EST by NWS State College PA",
+        "fact_zh": "美国国家气象局对宾夕法尼亚州发布冬季风暴警报，影响区域包括 Sullivan。",
         "impact_zh": "若货件途经相关港口、铁路或卡车线路，建议核对承运人时效、仓库预约及末端配送延误；这是天气风险预警，不代表港口已经停工。",
         "impact_is_inference": true,
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b8022292b1e7df18ede9d121950503ccebe526c2.001.2",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0355877692b2ca5d1654a2589a3bb6c5d5259500.001.1",
         "priority": "high",
         "emergency_push": false,
         "emergency_title_zh": "",
         "action_zh": "",
         "tags": [
           "当前预警",
-          "CA"
+          "PA"
         ],
         "monitoring_reason": "new_publication",
         "monitoring_reason_zh": "美国 · 本期新发布",
@@ -166,14 +202,14 @@
         "url": "https://weather.gc.ca/index_e.html?alertTabName=public",
         "status": "ok",
         "warning": "",
-        "relevant_count": 0
+        "relevant_count": 1
       }
     ]
   },
   "editions": [
     {
       "id": "2026-12-27",
-      "generated_at": "2026-12-27T20:21:23.304Z",
+      "generated_at": "2026-12-28T01:56:30.823Z",
       "mode": "north-america-general-team-rules",
       "delivery_status": "scf_ready",
       "coverage_status": "partial",
@@ -185,7 +221,7 @@
       },
       "items": [
         {
-          "id": "9e353b4eb39286183f66",
+          "id": "bfb13f476c36e53bfefe",
           "source": "nws",
           "source_name": "美国国家气象局",
           "source_tier": "official",
@@ -194,21 +230,21 @@
           "category_zh": "物流天气",
           "status": "active_alert",
           "status_zh": "当前生效",
-          "published_at": "2026-12-27T11:55:00-08:00",
+          "published_at": "2026-12-27T20:43:00-05:00",
           "published_date_et": "2026-12-27",
           "publication_precision": "datetime",
-          "title": "High Wind Watch issued December 27 at 11:55AM PST until December 30 at 7:00PM PST by NWS Hanford CA",
-          "fact_zh": "美国国家气象局对加利福尼亚州发布High Wind Watch，具体影响县区见官方原文。",
+          "title": "Blizzard Warning issued December 27 at 8:43PM EST until December 28 at 12:00PM EST by NWS Baltimore MD/Washington DC",
+          "fact_zh": "美国国家气象局对弗吉尼亚州发布暴风雪警报，具体影响县区见官方原文。",
           "impact_zh": "若货件途经相关港口、铁路或卡车线路，建议核对承运人时效、仓库预约及末端配送延误；这是天气风险预警，不代表港口已经停工。",
           "impact_is_inference": true,
-          "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d062c4c281fa2b29fced6553c5965c7a3ed76e3c.001.3",
+          "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6cb5c775557c072ea1909ce415910cb333ec6624.002.2",
           "priority": "high",
           "emergency_push": false,
           "emergency_title_zh": "",
           "action_zh": "",
           "tags": [
             "当前预警",
-            "CA"
+            "VA"
           ],
           "monitoring_reason": "new_publication",
           "monitoring_reason_zh": "美国 · 本期新发布",
@@ -219,7 +255,43 @@
           "country_zh": "美国"
         },
         {
-          "id": "fc668cfe05d24ef3fd4f",
+          "id": "ef5ef0fde436fc1ccf68",
+          "source": "canada_weather",
+          "source_name": "加拿大环境与气候变化部",
+          "source_tier": "official",
+          "source_tier_zh": "加拿大官方来源",
+          "country_code": "CA",
+          "country_zh": "加拿大",
+          "category": "weather",
+          "category_zh": "天气与运营",
+          "status": "active_alert",
+          "status_zh": "当前生效",
+          "published_at": null,
+          "published_date_et": null,
+          "publication_precision": "unknown",
+          "title": "Snowfall - 魁北克省",
+          "fact_zh": "加拿大环境与气候变化部对魁北克省发布强降雪预警，当前页面涉及 6 个预报区域。",
+          "impact_zh": "可能影响当地办公、道路运输和配送时效；建议相关团队核对人员安排、承运商通知及客户沟通。",
+          "impact_is_inference": true,
+          "url": "https://weather.gc.ca/warnings/report_e.html?qcrm84=#184529392374556880202612270504",
+          "priority": "high",
+          "emergency_push": false,
+          "emergency_title_zh": "",
+          "action_zh": "",
+          "detected_at": "2026-12-28T01:56:31.400Z",
+          "tags": [
+            "魁北克省",
+            "强降雪预警",
+            "黄色预警"
+          ],
+          "monitoring_reason": "active_alert",
+          "monitoring_reason_zh": "加拿大 · 黄色预警",
+          "effective_date": null,
+          "deadline_date": null,
+          "active_until": null
+        },
+        {
+          "id": "63bf5a344bb0f809fbf2",
           "source": "nws",
           "source_name": "美国国家气象局",
           "source_tier": "official",
@@ -228,21 +300,21 @@
           "category_zh": "物流天气",
           "status": "active_alert",
           "status_zh": "当前生效",
-          "published_at": "2026-12-27T11:55:00-08:00",
+          "published_at": "2026-12-27T20:43:00-05:00",
           "published_date_et": "2026-12-27",
           "publication_precision": "datetime",
-          "title": "Winter Storm Watch issued December 27 at 11:55AM PST until January 2 at 4:00AM PST by NWS Reno NV",
-          "fact_zh": "美国国家气象局对加利福尼亚州发布冬季风暴观察预警，具体影响县区见官方原文。",
+          "title": "Winter Storm Warning issued December 27 at 8:43PM EST until December 29 at 7:00AM EST by NWS State College PA",
+          "fact_zh": "美国国家气象局对宾夕法尼亚州发布冬季风暴警报，影响区域包括 Sullivan。",
           "impact_zh": "若货件途经相关港口、铁路或卡车线路，建议核对承运人时效、仓库预约及末端配送延误；这是天气风险预警，不代表港口已经停工。",
           "impact_is_inference": true,
-          "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b8022292b1e7df18ede9d121950503ccebe526c2.001.2",
+          "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0355877692b2ca5d1654a2589a3bb6c5d5259500.001.1",
           "priority": "high",
           "emergency_push": false,
           "emergency_title_zh": "",
           "action_zh": "",
           "tags": [
             "当前预警",
-            "CA"
+            "PA"
           ],
           "monitoring_reason": "new_publication",
           "monitoring_reason_zh": "美国 · 本期新发布",
@@ -326,7 +398,7 @@
           "url": "https://weather.gc.ca/index_e.html?alertTabName=public",
           "status": "ok",
           "warning": "",
-          "relevant_count": 0
+          "relevant_count": 1
         }
       ]
     },
